@@ -7,3 +7,4 @@ venv/
 *.index
 *.db
 chroma/
+data/chroma_store/
