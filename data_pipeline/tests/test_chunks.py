@@ -11,6 +11,9 @@ EXPECTED_DISEASE_IDS = [
     "diarrhoeal_disease",
     "diabetes",
     "hypertension",
+    "hiv",
+    "typhoid",
+    "chikungunya",
 ]
 REQUIRED_FIELDS = ["disease_id", "lang", "field", "text", "source"]
 ALLOWED_LANGS = {"en", "ta"}
@@ -36,27 +39,27 @@ class TestChunksContract(unittest.TestCase):
         self.assertIsInstance(self.chunks, list)
 
     def test_chunk_count(self):
-        self.assertEqual(len(self.chunks), 36, "There must be exactly 36 chunks.")
+        self.assertEqual(len(self.chunks), 54, "There must be exactly 54 chunks for 9 diseases × 3 fields × 2 languages.")
 
     def test_unique_disease_ids_count(self):
         ids = {c.get("disease_id") for c in self.chunks}
-        self.assertEqual(len(ids), 6, "There must be exactly 6 unique disease IDs.")
+        self.assertEqual(len(ids), 9, "There must be exactly 9 unique disease IDs.")
         missing = [did for did in EXPECTED_DISEASE_IDS if did not in ids]
         self.assertFalse(missing, f"Missing expected disease IDs: {missing}")
 
     def test_language_distribution(self):
         en_count = sum(1 for c in self.chunks if c.get("lang") == "en")
         ta_count = sum(1 for c in self.chunks if c.get("lang") == "ta")
-        self.assertEqual(en_count, 18, "There must be exactly 18 English chunks.")
-        self.assertEqual(ta_count, 18, "There must be exactly 18 Tamil chunks.")
+        self.assertEqual(en_count, 27, "There must be exactly 27 English chunks.")
+        self.assertEqual(ta_count, 27, "There must be exactly 27 Tamil chunks.")
 
     def test_field_distribution(self):
         symptoms = sum(1 for c in self.chunks if c.get("field") == "symptoms")
         prevention = sum(1 for c in self.chunks if c.get("field") == "prevention")
         when_help = sum(1 for c in self.chunks if c.get("field") == "when_to_seek_help")
-        self.assertEqual(symptoms, 12, "There must be exactly 12 symptoms chunks.")
-        self.assertEqual(prevention, 12, "There must be exactly 12 prevention chunks.")
-        self.assertEqual(when_help, 12, "There must be exactly 12 when_to_seek_help chunks.")
+        self.assertEqual(symptoms, 18, "There must be exactly 18 symptoms chunks.")
+        self.assertEqual(prevention, 18, "There must be exactly 18 prevention chunks.")
+        self.assertEqual(when_help, 18, "There must be exactly 18 when_to_seek_help chunks.")
 
     def test_each_chunk_has_exact_fields_and_no_empty(self):
         for idx, c in enumerate(self.chunks, start=1):
@@ -111,6 +114,15 @@ class TestChunksContract(unittest.TestCase):
             counts[c.get("disease_id")] += 1
         for did in EXPECTED_DISEASE_IDS:
             self.assertEqual(counts.get(did, 0), 6, f"Disease '{did}' must have exactly 6 chunks (3 fields × 2 languages). Found: {counts.get(did, 0)}")
+
+    def test_expected_count_matches_9_disease_dataset(self):
+        disease_counts = {}
+        for chunk in self.chunks:
+            disease_counts[chunk["disease_id"]] = disease_counts.get(chunk["disease_id"], 0) + 1
+        self.assertEqual(sum(disease_counts.values()), 54)
+        self.assertEqual(len(disease_counts), 9)
+        for did in EXPECTED_DISEASE_IDS:
+            self.assertIn(did, disease_counts)
 
 
 if __name__ == "__main__":

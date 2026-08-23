@@ -23,6 +23,9 @@ EXPECTED_IDS = [
     "diarrhoeal_disease",
     "diabetes",
     "hypertension",
+    "hiv",
+    "typhoid",
+    "chikungunya",
 ]
 ENGLISH_FIELDS = [
     "name_en",
@@ -55,7 +58,7 @@ class TestKnowledgeBase(unittest.TestCase):
         self.assertGreater(len(self.records), 0, "The knowledge base should contain at least one disease record.")
 
     def test_record_count(self):
-        self.assertEqual(len(self.records), 6, "The knowledge base should contain exactly 6 disease records.")
+        self.assertEqual(len(self.records), len(EXPECTED_IDS), "The knowledge base should contain exactly one record per expected disease ID.")
 
     def test_expected_disease_ids_exist(self):
         actual_ids = {record["id"] for record in self.records}

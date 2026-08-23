@@ -14,6 +14,9 @@ EXPECTED_DISEASE_IDS = {
     "diarrhoeal_disease",
     "diabetes",
     "hypertension",
+    "hiv",
+    "typhoid",
+    "chikungunya",
 }
 VALID_LANGS = {"en", "ta"}
 VALID_FIELDS = {"symptoms", "prevention", "when_to_seek_help"}

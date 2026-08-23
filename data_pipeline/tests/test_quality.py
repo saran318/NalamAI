@@ -23,6 +23,9 @@ EXPECTED_IDS = [
     "diarrhoeal_disease",
     "diabetes",
     "hypertension",
+    "hiv",
+    "typhoid",
+    "chikungunya",
 ]
 ENGLISH_FIELDS = ["name_en", "symptoms_en", "prevention_en", "when_to_seek_help_en"]
 TAMIL_FIELDS = ["name_ta", "symptoms_ta", "prevention_ta", "when_to_seek_help_ta"]
@@ -43,7 +46,7 @@ class TestKnowledgeBaseQuality(unittest.TestCase):
         cls.records = load_records()
 
     def test_record_count_and_expected_ids(self):
-        self.assertEqual(len(self.records), 6, "Expected exactly 6 disease records, but the file contains a different count.")
+        self.assertEqual(len(self.records), len(EXPECTED_IDS), "The knowledge base should contain exactly one record per expected disease ID.")
         actual_ids = [record.get("id") for record in self.records]
         missing = [disease_id for disease_id in EXPECTED_IDS if disease_id not in actual_ids]
         self.assertFalse(missing, f"Expected disease IDs were missing: {missing}")

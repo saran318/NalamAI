@@ -20,6 +20,9 @@ EXPECTED_DISEASE_IDS = [
     "diarrhoeal_disease",
     "diabetes",
     "hypertension",
+    "hiv",
+    "typhoid",
+    "chikungunya",
 ]
 WHO_URL_RE = re.compile(r"https?://.*who\.int", re.IGNORECASE)
 TAMIL_RE = re.compile(r"[\u0B80-\u0BFF]")
@@ -52,8 +55,9 @@ class TestBuildIndex(unittest.TestCase):
         collections = {c.name for c in self.client.list_collections()}
         self.assertIn("health_knowledge", collections, "The health_knowledge collection should exist.")
 
-    def test_collection_count_is_36(self):
-        self.assertEqual(self.collection.count(), 36, "The collection should contain exactly 36 records.")
+    def test_collection_count_matches_chunks(self):
+        expected_count = len(self.chunks)
+        self.assertEqual(self.collection.count(), expected_count, f"The collection should contain exactly {expected_count} records to match chunks.json.")
 
     def test_all_ids_are_unique(self):
         ids = self.collection.get(include=[])["ids"]
@@ -99,15 +103,19 @@ class TestBuildIndex(unittest.TestCase):
     def test_language_distribution(self):
         result = self.collection.get(include=["metadatas"])
         lang_counts = Counter(meta["lang"] for meta in result["metadatas"])
-        self.assertEqual(lang_counts["en"], 18, "There must be exactly 18 English records.")
-        self.assertEqual(lang_counts["ta"], 18, "There must be exactly 18 Tamil records.")
+        expected_total = len(self.chunks)
+        self.assertEqual(lang_counts["en"] + lang_counts["ta"], expected_total)
+        self.assertEqual(lang_counts["en"], expected_total // 2, "Half of the chunks should be English.")
+        self.assertEqual(lang_counts["ta"], expected_total // 2, "Half of the chunks should be Tamil.")
 
     def test_field_distribution(self):
         result = self.collection.get(include=["metadatas"])
         field_counts = Counter(meta["field"] for meta in result["metadatas"])
-        self.assertEqual(field_counts["symptoms"], 12, "There must be exactly 12 symptoms records.")
-        self.assertEqual(field_counts["prevention"], 12, "There must be exactly 12 prevention records.")
-        self.assertEqual(field_counts["when_to_seek_help"], 12, "There must be exactly 12 when_to_seek_help records.")
+        expected_total = len(self.chunks)
+        self.assertEqual(field_counts["symptoms"] + field_counts["prevention"] + field_counts["when_to_seek_help"], expected_total)
+        self.assertEqual(field_counts["symptoms"], expected_total // 3, "Symptoms should account for one-third of the chunks.")
+        self.assertEqual(field_counts["prevention"], expected_total // 3, "Prevention should account for one-third of the chunks.")
+        self.assertEqual(field_counts["when_to_seek_help"], expected_total // 3, "when_to_seek_help should account for one-third of the chunks.")
 
     def test_sources_contain_official_who_url(self):
         result = self.collection.get(include=["metadatas"])
@@ -125,7 +133,7 @@ class TestBuildIndex(unittest.TestCase):
         self.assertEqual(item["field"], "symptoms")
         self.assertIn("Common symptoms include", result["documents"][0])
 
-    def test_build_script_second_run_keeps_collection_at_36(self):
+    def test_build_script_second_run_keeps_collection_stable(self):
         with TemporaryDirectory(ignore_cleanup_errors=True) as tmpdir:
             tmp_root = Path(tmpdir)
             project_root = tmp_root / "data_pipeline"
@@ -139,7 +147,8 @@ class TestBuildIndex(unittest.TestCase):
 
             temp_client = chromadb.PersistentClient(path=str(project_root / "data" / "chroma_store"))
             temp_collection = temp_client.get_collection(name="health_knowledge")
-            self.assertEqual(temp_collection.count(), 36, "Running the build script twice in a temp copy should keep the collection at 36.")
+            expected_count = len(self.chunks)
+            self.assertEqual(temp_collection.count(), expected_count, f"Running the build script twice in a temp copy should keep the collection at {expected_count}.")
             temp_collection = None
             temp_client = None
 
@@ -157,13 +166,14 @@ class TestBuildIndex(unittest.TestCase):
         missing = [disease_id for disease_id in EXPECTED_DISEASE_IDS if disease_id not in disease_ids]
         self.assertFalse(missing, f"Missing disease IDs in vector index: {missing}")
 
-    def test_every_disease_has_6_chunks(self):
+    def test_every_disease_has_expected_chunk_count(self):
         result = self.collection.get(include=["metadatas"])
         counts = defaultdict(int)
         for metadata in result["metadatas"]:
             counts[metadata["disease_id"]] += 1
+        expected_per_disease = len(self.chunks) // len(EXPECTED_DISEASE_IDS)
         for disease_id in EXPECTED_DISEASE_IDS:
-            self.assertEqual(counts.get(disease_id, 0), 6, f"Disease '{disease_id}' should have exactly 6 records in the vector index.")
+            self.assertEqual(counts.get(disease_id, 0), expected_per_disease, f"Disease '{disease_id}' should have exactly {expected_per_disease} records in the vector index.")
 
 
 if __name__ == "__main__":

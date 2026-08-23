@@ -70,5 +70,41 @@
     "when_to_seek_help_en": "Have your blood pressure checked regularly. Consult a doctor for medical management if your readings are consistently high (e.g., 130/80 mmHg or higher).",
     "when_to_seek_help_ta": "உங்கள் இரத்த அழுத்தத்தை தவறாமல் பரிசோதிக்கவும். உங்கள் அளவீடுகள் தொடர்ந்து அதிகமாக இருந்தால் (எ.கா. 130/80 mmHg அல்லது அதற்கும் அதிகமாக), மருத்துவ சிகிச்சைக்காக மருத்துவரை அணுகவும்.",
     "source": "World Health Organization (WHO) - Hypertension fact sheet - https://www.who.int/news-room/fact-sheets/detail/hypertension"
+  },
+  {
+    "id": "hiv",
+    "name_en": "HIV",
+    "name_ta": "எச்.ஐ.வி",
+    "symptoms_en": "Initial symptoms may include flu-like illness, such as fever, headache, and rash. As the infection progresses, it can cause weight loss, persistent diarrhoea, and increased susceptibility to other infections.",
+    "symptoms_ta": "ஆரம்ப அறிகுறிகளில் காய்ச்சல், தலைவலி மற்றும் சொறி போன்ற காய்ச்சல் போன்ற நோய் இருக்கலாம். நோய்த்தொற்று முன்னேறும்போது, இது எடை குறைவு, தொடர்ந்து வயிற்றுப்போக்கு மற்றும் பிற நோய்த்தொற்றுகளுக்கு அதிக பாதிப்பை ஏற்படுத்தும்.",
+    "prevention_en": "Prevent HIV transmission by using condoms correctly during sex, not sharing needles, and taking preventive medicines like PrEP if you are at high risk.",
+    "prevention_ta": "உடலுறவின் போது ஆணுறைகளை சரியாகப் பயன்படுத்துவதன் மூலமும், ஊசிகளைப் பகிர்ந்து கொள்ளாமல் இருப்பதன் மூலமும், நீங்கள் அதிக ஆபத்தில் இருந்தால் PrEP போன்ற தடுப்பு மருந்துகளை உட்கொள்வதன் மூலமும் எச்.ஐ.வி பரவுவதைத் தடுக்கலாம்.",
+    "when_to_seek_help_en": "Get tested for HIV if you think you have been exposed. Early diagnosis and starting antiretroviral therapy (ART) are crucial for managing the virus effectively.",
+    "when_to_seek_help_ta": "நீங்கள் பாதிக்கப்பட்டிருக்கலாம் என்று நினைத்தால் எச்.ஐ.வி பரிசோதனை செய்து கொள்ளுங்கள். வைரஸை திறம்பட நிர்வகிப்பதற்கு ஆரம்பகால நோயறிதல் மற்றும் ஆன்டிரெட்ரோவைரல் சிகிச்சை (ART) தொடங்குவது முக்கியம்.",
+    "source": "World Health Organization (WHO) - HIV and AIDS fact sheet - https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
+  },
+  {
+    "id": "typhoid",
+    "name_en": "Typhoid",
+    "name_ta": "டைபாய்டு",
+    "symptoms_en": "Symptoms typically include prolonged high fever, fatigue, headache, nausea, abdominal pain, and constipation or diarrhoea. Some patients may have a rash.",
+    "symptoms_ta": "அறிகுறிகளில் பொதுவாக நீடித்த அதிக காய்ச்சல், சோர்வு, தலைவலி, குமட்டல், வயிற்று வலி மற்றும் மலச்சிக்கல் அல்லது வயிற்றுப்போக்கு ஆகியவை அடங்கும். சில நோயாளிகளுக்கு சொறி ஏற்படலாம்.",
+    "prevention_en": "Prevention relies on access to safe water and adequate sanitation, good hygiene practices like handwashing, and vaccination for those travelling to high-risk areas.",
+    "prevention_ta": "பாதுகாப்பான குடிநீர் மற்றும் போதுமான சுகாதார வசதிகளைப் பெறுதல், கைகழுவுதல் போன்ற நல்ல சுகாதாரப் பழக்கவழக்கங்கள் மற்றும் அதிக ஆபத்துள்ள பகுதிகளுக்குப் பயணம் செய்பவர்களுக்கு தடுப்பூசி போடுதல் ஆகியவற்றின் மூலம் தடுக்கலாம்.",
+    "when_to_seek_help_en": "Seek medical care if you experience persistent high fever and abdominal pain. Typhoid can be successfully treated with antibiotics, but can be fatal if untreated.",
+    "when_to_seek_help_ta": "உங்களுக்கு தொடர்ந்து அதிக காய்ச்சல் மற்றும் வயிற்று வலி ஏற்பட்டால் மருத்துவ உதவியை நாடவும். டைபாய்டை நுண்ணுயிர் எதிர்ப்பிகள் மூலம் வெற்றிகரமாக குணப்படுத்த முடியும், ஆனால் சிகிச்சை அளிக்கப்படாவிட்டால் ஆபத்தானது.",
+    "source": "World Health Organization (WHO) - Typhoid fact sheet - https://www.who.int/news-room/fact-sheets/detail/typhoid"
+  },
+  {
+    "id": "chikungunya",
+    "name_en": "Chikungunya",
+    "name_ta": "சிக்குன்குனியா",
+    "symptoms_en": "The most common symptoms are abrupt onset of fever, frequently accompanied by severe joint pain. Other symptoms include muscle pain, headache, nausea, fatigue, and rash.",
+    "symptoms_ta": "மிகவும் பொதுவான அறிகுறிகள் திடீரென ஏற்படும் காய்ச்சல், அடிக்கடி கடுமையான மூட்டு வலியுடன் இருக்கும். தசை வலி, தலைவலி, குமட்டல், சோர்வு மற்றும் சொறி ஆகியவை பிற அறிகுறிகளாகும்.",
+    "prevention_en": "The primary prevention method is minimizing mosquito bites by using insect repellent, wearing long-sleeved clothes, and eliminating stagnant water where mosquitoes breed.",
+    "prevention_ta": "கொசு விரட்டிகளைப் பயன்படுத்துதல், முழுக்கை ஆடைகளை அணிதல் மற்றும் கொசுக்கள் பெருகும் தேங்கி நிற்கும் நீரை அகற்றுதல் ஆகியவற்றின் மூலம் கொசுக்கடியைக் குறைப்பதே முதன்மைத் தடுப்பு முறையாகும்.",
+    "when_to_seek_help_en": "Consult a healthcare professional if you experience sudden fever and severe joint pain, especially if you live in or have travelled to an area where the virus is known to circulate.",
+    "when_to_seek_help_ta": "திடீர் காய்ச்சல் மற்றும் கடுமையான மூட்டு வலியை நீங்கள் சந்தித்தால் மருத்துவரை அணுகவும், குறிப்பாக வைரஸ் பரவுவதாக அறியப்படும் பகுதியில் நீங்கள் வசித்தாலோ அல்லது பயணம் செய்திருந்தாலோ.",
+    "source": "World Health Organization (WHO) - Chikungunya fact sheet - https://www.who.int/news-room/fact-sheets/detail/chikungunya"
   }
 ]
