@@ -1,0 +1,44 @@
+[
+  {
+    "id": "dengue_001",
+    "title": "Dengue Fever Overview and Symptoms",
+    "content": "Dengue is a mosquito-borne viral infection. The virus responsible for causing dengue is called dengue virus (DENV). Symptoms typically begin 4 to 10 days after infection and last for 2 to 7 days. Common symptoms include high fever (40°C/104°F), severe headache, pain behind the eyes, muscle and joint pains, nausea, vomiting, swollen glands, and rash. Severe dengue is a potentially fatal complication due to plasma leaking, fluid accumulation, respiratory distress, severe bleeding, or organ impairment. Individuals showing severe symptoms such as severe abdominal pain, persistent vomiting, rapid breathing, or bleeding gums should seek immediate medical attention.",
+    "category": "infectious_disease",
+    "source": "WHO_Dengue_Factsheet"
+  },
+  {
+    "id": "fever_001",
+    "title": "Fever Management",
+    "content": "A fever is a temporary increase in body temperature, often due to an illness. For an adult, a fever may be uncomfortable, but usually isn't a cause for concern unless it reaches 103°F (39.4°C) or higher. To help reduce fever, get plenty of rest and drink fluids to stay hydrated. Avoid cold baths or alcohol rubs, as these can cause shivering which may raise body temperature. Over-the-counter medications like acetaminophen or ibuprofen can help lower fever and reduce discomfort, but always follow dosage instructions. Seek medical help if a fever is accompanied by a severe headache, stiff neck, confusion, or a rash.",
+    "category": "symptom_management",
+    "source": "General_Health_Guidelines"
+  },
+  {
+    "id": "dehydration_001",
+    "title": "Dehydration Symptoms and Prevention",
+    "content": "Dehydration occurs when your body loses more fluid than you take in, meaning your body doesn't have enough water and other fluids to carry out its normal functions. Mild to moderate symptoms include extreme thirst, less frequent urination, dark-colored urine, fatigue, dizziness, and confusion. The most effective treatment for mild dehydration is drinking water or an oral rehydration solution (ORS) which helps replenish essential electrolytes. Severe dehydration is a medical emergency that requires immediate intravenous fluids in a hospital setting. To prevent dehydration, drink plenty of fluids and eat foods high in water, especially during hot weather or illness.",
+    "category": "general_health",
+    "source": "Health_Awareness_Protocol"
+  },
+  {
+    "id": "diarrhea_001",
+    "title": "Diarrhea Care and Red Flags",
+    "content": "Diarrhea is characterized by loose, watery stools occurring more frequently than usual. It is commonly caused by viral or bacterial infections, food poisoning, or contaminated water. The primary risk of diarrhea is dehydration. It is crucial to drink plenty of clear fluids, including water, broths, and oral rehydration solutions. Avoid caffeine, alcohol, and very sugary or fatty foods which can worsen symptoms. Diarrhea usually resolves on its own within a few days. However, you should see a doctor if it lasts more than two days in adults, if you become dehydrated, if you have severe abdominal or rectal pain, or if your stools are bloody or black.",
+    "category": "digestive_health",
+    "source": "Clinical_Care_Guidelines"
+  },
+  {
+    "id": "hygiene_001",
+    "title": "Importance of Hand Hygiene",
+    "content": "Hand hygiene is one of the most important steps you can take to avoid getting sick and spreading germs to others. Many diseases and conditions are spread by not washing hands with soap and clean, running water. You should wash your hands before, during, and after preparing food, before eating, after using the toilet, after blowing your nose, coughing, or sneezing, and after touching an animal. To wash properly: wet your hands, apply soap, lather well including the backs of your hands and under nails for at least 20 seconds, rinse thoroughly, and dry with a clean towel. If soap and water are not available, use an alcohol-based hand sanitizer with at least 60% alcohol.",
+    "category": "prevention_and_hygiene",
+    "source": "Public_Health_Sanitation_Board"
+  },
+  {
+    "id": "mosquito_001",
+    "title": "Mosquito Prevention and Control",
+    "content": "Mosquitoes can transmit various diseases including dengue, malaria, and Zika virus. The most effective way to prevent these diseases is to prevent mosquito bites and reduce mosquito populations. To protect yourself, use insect repellent containing DEET, Picaridin, or IR3535 on exposed skin. Wear long-sleeved shirts and long pants when outdoors, especially at dawn and dusk when mosquitoes are most active. To control mosquito populations around your home, eliminate standing water where mosquitoes lay eggs. Empty and scrub, turn over, cover, or throw out items that hold water such as tires, buckets, planters, toys, pools, birdbaths, or flowerpots at least once a week. Ensure window and door screens are intact.",
+    "category": "vector_control",
+    "source": "Vector_Borne_Disease_Control_Center"
+  }
+]

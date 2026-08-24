@@ -1,0 +1,35 @@
+from flask import Blueprint, jsonify, request
+
+from app.schemas.chat_schema import validate_chat_payload
+
+chat_bp = Blueprint("chat", __name__, url_prefix="/api")
+
+
+class ChatService:
+    @staticmethod
+    def process_message(message: str, language: str) -> dict:
+        from app.services.chat_service import process_message as _process_message
+
+        return _process_message(message=message, language=language)
+
+
+@chat_bp.post("/chat")
+def chat():
+    payload = request.get_json(silent=True)
+    if payload is None:
+        return jsonify({"error": "Request body must be valid JSON."}), 400
+
+    try:
+        validated = validate_chat_payload(payload)
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    try:
+        result = ChatService.process_message(validated["message"], validated["lang"])
+    except Exception:
+        return jsonify({"error": "Unable to process the chat request."}), 500
+
+    if not isinstance(result, dict):
+        return jsonify({"error": "Unable to process the chat request."}), 500
+
+    return jsonify(result), 200

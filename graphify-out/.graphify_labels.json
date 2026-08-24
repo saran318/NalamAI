@@ -1,0 +1,16 @@
+{
+  "0": "config.py",
+  "1": "faiss_service.py",
+  "2": "app/__init__.py",
+  "3": "patch",
+  "4": "generate_response_with_fallback",
+  "5": "chat.py",
+  "6": "chunker.py",
+  "7": "NalamAI",
+  "8": "generate_response",
+  "9": "git_push.md",
+  "10": "problem_solutions.md",
+  "11": "schemas/__init__.py",
+  "12": "utils/__init__.py",
+  "13": "tests/__init__.py"
+}

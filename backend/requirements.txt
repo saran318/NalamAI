@@ -1,0 +1,8 @@
+Flask
+Flask-Cors
+python-dotenv
+google-genai
+pytest
+requests
+faiss-cpu
+numpy
