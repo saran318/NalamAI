@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+# Generated vector database/index files (to be created in later phases)
+*.index
+*.db
+chroma/
+data/chroma_store/

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "dengue",
+    "name_en": "Dengue",
+    "name_ta": "டெங்கு",
+    "symptoms_en": "Common symptoms include sudden high fever, severe headache, pain behind the eyes, severe muscle and joint pain, rash, nausea, and vomiting.",
+    "symptoms_ta": "திடீர் அதிக காய்ச்சல், கடுமையான தலைவலி, கண்களுக்குப் பின்னால் வலி, கடுமையான தசை மற்றும் மூட்டு வலி, சொறி, குமட்டல் மற்றும் வாந்தி ஆகியவை பொதுவான அறிகுறிகளாகும்.",
+    "prevention_en": "Avoid mosquito bites by wearing long-sleeved clothing, using insect repellents, sleeping under mosquito nets, and eliminating stagnant water around your home.",
+    "prevention_ta": "முழுக்கை ஆடைகளை அணிவது, கொசு விரட்டிகளைப் பயன்படுத்துவது, கொசு வலைகளுக்குள் தூங்குவது மற்றும் வீட்டைச் சுற்றி தேங்கி நிற்கும் தண்ணீரை அகற்றுவதன் மூலம் கொசுக்கடியைத் தவிர்க்கவும்.",
+    "when_to_seek_help_en": "Seek emergency medical help if you experience warning signs like severe abdominal pain, persistent vomiting, rapid breathing, bleeding gums, or severe fatigue as fever subsides.",
+    "when_to_seek_help_ta": "காய்ச்சல் குறையும் போது கடுமையான வயிற்று வலி, தொடர்ந்து வாந்தி, வேகமாக மூச்சு விடுதல், ஈறுகளில் ரத்தக்கசிவு அல்லது கடுமையான சோர்வு போன்ற எச்சரிக்கை அறிகுறிகளை நீங்கள் சந்தித்தால் அவசர மருத்துவ உதவியை நாடவும்.",
+    "source": "World Health Organization (WHO) - Dengue and severe dengue fact sheet - https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+  },
+  {
+    "id": "malaria",
+    "name_en": "Malaria",
+    "name_ta": "மலேரியா",
+    "symptoms_en": "Symptoms range from mild to severe and typically include fever, chills, and flu-like illness. It can progress rapidly to severe illness.",
+    "symptoms_ta": "அறிகுறிகள் லேசானது முதல் கடுமையானது வரை இருக்கும், பொதுவாக காய்ச்சல், குளிர் மற்றும் காய்ச்சல் போன்ற நோய் ஆகியவை அடங்கும். இது விரைவாக கடுமையான நோயாக மாறும்.",
+    "prevention_en": "Prevent mosquito bites by sleeping under insecticide-treated nets, using insect repellent, wearing protective clothing, and taking preventive medication when traveling to endemic areas.",
+    "prevention_ta": "பூச்சிக்கொல்லி மருந்து தடவப்பட்ட வலைகளுக்கு அடியில் தூங்குவது, கொசு விரட்டிகளைப் பயன்படுத்துவது, பாதுகாப்பு ஆடைகளை அணிவது மற்றும் நோய் பரவும் பகுதிகளுக்குச் செல்லும்போது தடுப்பு மருந்துகளை உட்கொள்வதன் மூலம் கொசுக்கடியைத் தடுக்கவும்.",
+    "when_to_seek_help_en": "Seek medical attention and get tested immediately if symptoms appear, as malaria can progress rapidly to severe complications and death.",
+    "when_to_seek_help_ta": "அறிகுறிகள் தோன்றினால் உடனடியாக மருத்துவ உதவியை நாடி பரிசோதனை செய்து கொள்ளுங்கள், ஏனெனில் மலேரியா விரைவாக கடுமையான சிக்கல்களுக்கும் இறப்புக்கும் வழிவகுக்கும்.",
+    "source": "World Health Organization (WHO) - Malaria fact sheet - https://www.who.int/news-room/fact-sheets/malaria"
+  },
+  {
+    "id": "tuberculosis",
+    "name_en": "Tuberculosis",
+    "name_ta": "காசநோய்",
+    "symptoms_en": "Active TB symptoms include a persistent cough lasting 3 weeks or longer, chest pain, coughing up blood or sputum, weakness, weight loss, fever, and night sweats.",
+    "symptoms_ta": "3 வாரங்கள் அல்லது அதற்கும் மேலாக நீடிக்கும் இருமல், நெஞ்சு வலி, ரத்தம் அல்லது சளியுடன் இருமல், சோர்வு, எடை குறைதல், காய்ச்சல் மற்றும் இரவில் வியர்த்தல் ஆகியவை காசநோயின் அறிகுறிகளாகும்.",
+    "prevention_en": "Prevent the spread by avoiding prolonged close contact with infected individuals and ensuring those with active TB complete their antibiotic treatment.",
+    "prevention_ta": "பாதிக்கப்பட்டவர்களுடன் நீண்ட நேரம் நெருங்கிய தொடர்பைத் தவிர்ப்பதன் மூலமும், காசநோய் உள்ளவர்கள் தங்களது நுண்ணுயிர் எதிர்ப்பி சிகிச்சையை முழுமையாக முடிப்பதை உறுதி செய்வதன் மூலமும் நோய் பரவுவதைத் தடுக்கலாம்.",
+    "when_to_seek_help_en": "Contact a healthcare provider for testing if you have a persistent cough for more than 3 weeks or have been exposed to someone with TB.",
+    "when_to_seek_help_ta": "3 வாரங்களுக்கு மேலாக இருமல் இருந்தால் அல்லது காசநோய் உள்ளவருடன் தொடர்பில் இருந்திருந்தால், பரிசோதனைக்கு மருத்துவரை அணுகவும்.",
+    "source": "World Health Organization (WHO) - Tuberculosis fact sheet - https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  },
+  {
+    "id": "diarrhoeal_disease",
+    "name_en": "Diarrhoeal disease",
+    "name_ta": "வயிற்றுப்போக்கு நோய்",
+    "symptoms_en": "The passage of three or more loose or liquid stools per day. The most severe threat is dehydration caused by the loss of water and essential electrolytes.",
+    "symptoms_ta": "ஒரு நாளில் மூன்று அல்லது அதற்கு மேற்பட்ட முறை தளர்வான அல்லது தண்ணீர் போன்ற மலம் கழித்தல். நீர் மற்றும் அத்தியாவசிய எலக்ட்ரோலைட்டுகளின் இழப்பால் ஏற்படும் நீரிழப்பு மிகப்பெரிய அச்சுறுத்தலாகும்.",
+    "prevention_en": "Prevent infection by improving access to clean drinking water, practicing good hygiene and handwashing, and ensuring proper sanitation.",
+    "prevention_ta": "சுத்தமான குடிநீரைப் பயன்படுத்துதல், நல்ல சுகாதாரம் மற்றும் கைகழுவும் பழக்கங்களைப் பின்பற்றுதல் மற்றும் முறையான கழிவுநீர் அகற்றலை உறுதி செய்வதன் மூலம் நோய்த்தொற்றைத் தடுக்கவும்.",
+    "when_to_seek_help_en": "Seek medical attention immediately if experiencing severe diarrhoea, persistent vomiting, signs of dehydration (dry mouth, lethargy), or blood in the stool.",
+    "when_to_seek_help_ta": "கடுமையான வயிற்றுப்போக்கு, தொடர்ந்து வாந்தி, நீரிழப்பு அறிகுறிகள் (வறண்ட வாய், மந்தநிலை) அல்லது மலத்தில் இரத்தம் போன்றவற்றை நீங்கள் சந்தித்தால் உடனடியாக மருத்துவ உதவியை நாடவும்.",
+    "source": "World Health Organization (WHO) - Diarrhoeal disease fact sheet - https://www.who.int/en/news-room/fact-sheets/detail/diarrhoeal-disease"
+  },
+  {
+    "id": "diabetes",
+    "name_en": "Diabetes",
+    "name_ta": "நீரிழிவு நோய்",
+    "symptoms_en": "Common symptoms include excessive thirst, frequent urination, constant hunger, unexplained weight loss, blurred vision, and extreme fatigue.",
+    "symptoms_ta": "அதிக தாகம், அடிக்கடி சிறுநீர் கழித்தல், அதிக பசி, காரணமில்லாமல் எடை குறைதல், மங்கலான பார்வை மற்றும் அதிக சோர்வு ஆகியவை பொதுவான அறிகுறிகளாகும்.",
+    "prevention_en": "Type 2 diabetes can often be delayed or prevented by maintaining a healthy body weight, eating a nutritious diet, and engaging in regular physical activity.",
+    "prevention_ta": "ஆரோக்கியமான உடல் எடையைப் பராமரித்தல், சத்தான உணவு சாப்பிடுதல் மற்றும் வழக்கமான உடல் செயல்பாடுகளில் ஈடுபடுதல் ஆகியவற்றின் மூலம் டைப் 2 நீரிழிவு நோயை அடிக்கடி தாமதப்படுத்தலாம் அல்லது தடுக்கலாம்.",
+    "when_to_seek_help_en": "Consult a healthcare professional if you experience symptoms of diabetes, to get a proper diagnosis, start management, and prevent serious complications.",
+    "when_to_seek_help_ta": "நீரிழிவு நோயின் அறிகுறிகளை நீங்கள் சந்தித்தால், சரியான நோயறிதலைப் பெற, சிகிச்சையைத் தொடங்க மற்றும் கடுமையான சிக்கல்களைத் தடுக்க மருத்துவரை அணுகவும்.",
+    "source": "World Health Organization (WHO) - Diabetes fact sheet - https://www.who.int/news-room/fact-sheets/detail/diabetes"
+  },
+  {
+    "id": "hypertension",
+    "name_en": "Hypertension",
+    "name_ta": "உயர் இரத்த அழுத்தம்",
+    "symptoms_en": "Often called a 'silent killer' because it typically has no noticeable signs or symptoms until complications arise.",
+    "symptoms_ta": "இது பொதுவாக 'அமைதியான கொலையாளி' என்று அழைக்கப்படுகிறது, ஏனெனில் இது சிக்கல்கள் ஏற்படும் வரை குறிப்பிடத்தக்க எந்த அறிகுறிகளையும் வெளிப்படுத்தாது.",
+    "prevention_en": "Prevent high blood pressure by adopting a low-salt diet, exercising regularly, maintaining a healthy weight, and avoiding tobacco and excessive alcohol.",
+    "prevention_ta": "உப்பில்லாத உணவை உட்கொள்ளுதல், தொடர்ந்து உடற்பயிற்சி செய்தல், ஆரோக்கியமான எடையைப் பராமரித்தல், புகையிலை மற்றும் அதிக மதுவைத் தவிர்ப்பதன் மூலம் உயர் இரத்த அழுத்தத்தைத் தடுக்கலாம்.",
+    "when_to_seek_help_en": "Have your blood pressure checked regularly. Consult a doctor for medical management if your readings are consistently high (e.g., 130/80 mmHg or higher).",
+    "when_to_seek_help_ta": "உங்கள் இரத்த அழுத்தத்தை தவறாமல் பரிசோதிக்கவும். உங்கள் அளவீடுகள் தொடர்ந்து அதிகமாக இருந்தால் (எ.கா. 130/80 mmHg அல்லது அதற்கும் அதிகமாக), மருத்துவ சிகிச்சைக்காக மருத்துவரை அணுகவும்.",
+    "source": "World Health Organization (WHO) - Hypertension fact sheet - https://www.who.int/news-room/fact-sheets/detail/hypertension"
+  },
+  {
+    "id": "hiv",
+    "name_en": "HIV",
+    "name_ta": "எச்.ஐ.வி",
+    "symptoms_en": "Initial symptoms may include flu-like illness, such as fever, headache, and rash. As the infection progresses, it can cause weight loss, persistent diarrhoea, and increased susceptibility to other infections.",
+    "symptoms_ta": "ஆரம்ப அறிகுறிகளில் காய்ச்சல், தலைவலி மற்றும் சொறி போன்ற காய்ச்சல் போன்ற நோய் இருக்கலாம். நோய்த்தொற்று முன்னேறும்போது, இது எடை குறைவு, தொடர்ந்து வயிற்றுப்போக்கு மற்றும் பிற நோய்த்தொற்றுகளுக்கு அதிக பாதிப்பை ஏற்படுத்தும்.",
+    "prevention_en": "Prevent HIV transmission by using condoms correctly during sex, not sharing needles, and taking preventive medicines like PrEP if you are at high risk.",
+    "prevention_ta": "உடலுறவின் போது ஆணுறைகளை சரியாகப் பயன்படுத்துவதன் மூலமும், ஊசிகளைப் பகிர்ந்து கொள்ளாமல் இருப்பதன் மூலமும், நீங்கள் அதிக ஆபத்தில் இருந்தால் PrEP போன்ற தடுப்பு மருந்துகளை உட்கொள்வதன் மூலமும் எச்.ஐ.வி பரவுவதைத் தடுக்கலாம்.",
+    "when_to_seek_help_en": "Get tested for HIV if you think you have been exposed. Early diagnosis and starting antiretroviral therapy (ART) are crucial for managing the virus effectively.",
+    "when_to_seek_help_ta": "நீங்கள் பாதிக்கப்பட்டிருக்கலாம் என்று நினைத்தால் எச்.ஐ.வி பரிசோதனை செய்து கொள்ளுங்கள். வைரஸை திறம்பட நிர்வகிப்பதற்கு ஆரம்பகால நோயறிதல் மற்றும் ஆன்டிரெட்ரோவைரல் சிகிச்சை (ART) தொடங்குவது முக்கியம்.",
+    "source": "World Health Organization (WHO) - HIV and AIDS fact sheet - https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
+  },
+  {
+    "id": "typhoid",
+    "name_en": "Typhoid",
+    "name_ta": "டைபாய்டு",
+    "symptoms_en": "Symptoms typically include prolonged high fever, fatigue, headache, nausea, abdominal pain, and constipation or diarrhoea. Some patients may have a rash.",
+    "symptoms_ta": "அறிகுறிகளில் பொதுவாக நீடித்த அதிக காய்ச்சல், சோர்வு, தலைவலி, குமட்டல், வயிற்று வலி மற்றும் மலச்சிக்கல் அல்லது வயிற்றுப்போக்கு ஆகியவை அடங்கும். சில நோயாளிகளுக்கு சொறி ஏற்படலாம்.",
+    "prevention_en": "Prevention relies on access to safe water and adequate sanitation, good hygiene practices like handwashing, and vaccination for those travelling to high-risk areas.",
+    "prevention_ta": "பாதுகாப்பான குடிநீர் மற்றும் போதுமான சுகாதார வசதிகளைப் பெறுதல், கைகழுவுதல் போன்ற நல்ல சுகாதாரப் பழக்கவழக்கங்கள் மற்றும் அதிக ஆபத்துள்ள பகுதிகளுக்குப் பயணம் செய்பவர்களுக்கு தடுப்பூசி போடுதல் ஆகியவற்றின் மூலம் தடுக்கலாம்.",
+    "when_to_seek_help_en": "Seek medical care if you experience persistent high fever and abdominal pain. Typhoid can be successfully treated with antibiotics, but can be fatal if untreated.",
+    "when_to_seek_help_ta": "உங்களுக்கு தொடர்ந்து அதிக காய்ச்சல் மற்றும் வயிற்று வலி ஏற்பட்டால் மருத்துவ உதவியை நாடவும். டைபாய்டை நுண்ணுயிர் எதிர்ப்பிகள் மூலம் வெற்றிகரமாக குணப்படுத்த முடியும், ஆனால் சிகிச்சை அளிக்கப்படாவிட்டால் ஆபத்தானது.",
+    "source": "World Health Organization (WHO) - Typhoid fact sheet - https://www.who.int/news-room/fact-sheets/detail/typhoid"
+  },
+  {
+    "id": "chikungunya",
+    "name_en": "Chikungunya",
+    "name_ta": "சிக்குன்குனியா",
+    "symptoms_en": "The most common symptoms are abrupt onset of fever, frequently accompanied by severe joint pain. Other symptoms include muscle pain, headache, nausea, fatigue, and rash.",
+    "symptoms_ta": "மிகவும் பொதுவான அறிகுறிகள் திடீரென ஏற்படும் காய்ச்சல், அடிக்கடி கடுமையான மூட்டு வலியுடன் இருக்கும். தசை வலி, தலைவலி, குமட்டல், சோர்வு மற்றும் சொறி ஆகியவை பிற அறிகுறிகளாகும்.",
+    "prevention_en": "The primary prevention method is minimizing mosquito bites by using insect repellent, wearing long-sleeved clothes, and eliminating stagnant water where mosquitoes breed.",
+    "prevention_ta": "கொசு விரட்டிகளைப் பயன்படுத்துதல், முழுக்கை ஆடைகளை அணிதல் மற்றும் கொசுக்கள் பெருகும் தேங்கி நிற்கும் நீரை அகற்றுதல் ஆகியவற்றின் மூலம் கொசுக்கடியைக் குறைப்பதே முதன்மைத் தடுப்பு முறையாகும்.",
+    "when_to_seek_help_en": "Consult a healthcare professional if you experience sudden fever and severe joint pain, especially if you live in or have travelled to an area where the virus is known to circulate.",
+    "when_to_seek_help_ta": "திடீர் காய்ச்சல் மற்றும் கடுமையான மூட்டு வலியை நீங்கள் சந்தித்தால் மருத்துவரை அணுகவும், குறிப்பாக வைரஸ் பரவுவதாக அறியப்படும் பகுதியில் நீங்கள் வசித்தாலோ அல்லது பயணம் செய்திருந்தாலோ.",
+    "source": "World Health Organization (WHO) - Chikungunya fact sheet - https://www.who.int/news-room/fact-sheets/detail/chikungunya"
+  }
+]
