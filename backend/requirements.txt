@@ -4,5 +4,4 @@ python-dotenv
 google-genai
 pytest
 requests
-faiss-cpu
 numpy

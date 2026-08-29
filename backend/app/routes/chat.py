@@ -33,3 +33,26 @@ def chat():
         return jsonify({"error": "Unable to process the chat request."}), 500
 
     return jsonify(result), 200
+
+@chat_bp.post("/chat/stream")
+def chat_stream():
+    from flask import Response, stream_with_context
+    payload = request.get_json(silent=True)
+    if payload is None:
+        return jsonify({"error": "Request body must be valid JSON."}), 400
+
+    try:
+        validated = validate_chat_payload(payload)
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    def generate():
+        from app.services.chat_service import process_message_stream as _process_message_stream
+        try:
+            for chunk in _process_message_stream(validated["message"], validated["lang"]):
+                yield f"data: {chunk}\n"
+        except Exception as e:
+            import json
+            yield f"data: {json.dumps({'type': 'error', 'error': str(e)})}\n\n"
+
+    return Response(stream_with_context(generate()), mimetype='text/event-stream')

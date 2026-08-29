@@ -23,6 +23,8 @@ EXPECTED_DISEASE_IDS = [
     "hiv",
     "typhoid",
     "chikungunya",
+    "flu_and_cold",
+    "nutrition",
 ]
 WHO_URL_RE = re.compile(r"https?://.*who\.int", re.IGNORECASE)
 TAMIL_RE = re.compile(r"[\u0B80-\u0BFF]")

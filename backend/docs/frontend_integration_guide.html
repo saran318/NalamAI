@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NalamAI Frontend Integration Guide</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem; }
+        h1, h2, h3 { color: #2c3e50; }
+        pre { background: #f8f9fa; padding: 1rem; border-radius: 4px; overflow-x: auto; }
+        code { font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace; background: #f8f9fa; padding: 0.2rem 0.4rem; border-radius: 3px; }
+        .warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 1rem; margin-bottom: 2rem; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+    <h1>NalamAI Frontend Integration Guide</h1>
+    <p>This document provides the latest API contract and integration guidelines for the frontend application to communicate with the NalamAI Backend.</p>
+
+    <div class="warning">
+        <h2>⚠️ Important Architectural Changes</h2>
+        <p>Please note the following changes from the previous architecture (discard the old integration guide):</p>
+        <ul>
+            <li><strong>Vector Database:</strong> We are now using <strong>ChromaDB</strong>, not FAISS.</li>
+            <li><strong>Embeddings:</strong> We are using the <strong>Multilingual SentenceTransformer (<code>paraphrase-multilingual-MiniLM-L12-v2</code>)</strong>, not NVIDIA embedding APIs.</li>
+            <li><strong>RAG Implementation:</strong> We are using actual Retrieval-Augmented Generation (RAG) with ChromaDB. The Mock RAG has been removed.</li>
+            <li><strong>Bilingual Processing:</strong> We process natively in both English and Tamil. The "Translation-before-retrieval" step is no longer used.</li>
+            <li><strong>AI Providers:</strong> The primary LLM is <strong>Gemini</strong>, with a fallback to <strong>Groq</strong> if Gemini is unavailable.</li>
+        </ul>
+    </div>
+
+    <h2>1. Chat Endpoint</h2>
+    <p><strong>URL:</strong> <code>/api/chat</code><br>
+    <strong>Method:</strong> <code>POST</code><br>
+    <strong>Content-Type:</strong> <code>application/json</code></p>
+    <p>This endpoint processes user messages and returns a generated health-related response alongside relevant sources.</p>
+
+    <h3>Request Body</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Required</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>message</code></td>
+                <td>string</td>
+                <td><strong>Yes</strong></td>
+                <td>The user's question or message. Must be non-empty, whitespace-trimmed, and max 2000 characters long.</td>
+            </tr>
+            <tr>
+                <td><code>lang</code></td>
+                <td>string</td>
+                <td>No</td>
+                <td>The language of the conversation. Allowed values: <code>"en"</code> (English), <code>"ta"</code> (Tamil). Defaults to <code>"en"</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>Example Request:</strong></p>
+    <pre><code>{
+  "message": "What are the symptoms of dengue?",
+  "lang": "en"
+}</code></pre>
+
+    <h3>Response (200 OK)</h3>
+    <p>The successful response returns the AI's reply, the language used, and any retrieved sources.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>reply</code></td>
+                <td>string</td>
+                <td>The generated text response from the AI model (Gemini or Groq fallback).</td>
+            </tr>
+            <tr>
+                <td><code>lang</code></td>
+                <td>string</td>
+                <td>The language of the response.</td>
+            </tr>
+            <tr>
+                <td><code>sources</code></td>
+                <td>array</td>
+                <td>A list of source objects (containing <code>title</code> and <code>url</code>) that were used to build the response context.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>Example Response:</strong></p>
+    <pre><code>{
+  "reply": "The symptoms of dengue include high fever, severe headache, severe pain behind the eyes...",
+  "lang": "en",
+  "sources": [
+    {
+      "title": "WHO - Dengue and severe dengue",
+      "url": "WHO - Dengue and severe dengue"
+    }
+  ]
+}</code></pre>
+
+    <h3>Errors</h3>
+    <h4>400 Bad Request</h4>
+    <p>Occurs when the request payload is malformed or invalid.</p>
+    <pre><code>{
+  "error": "Field 'message' cannot exceed 2000 characters."
+}</code></pre>
+
+    <h4>500 Internal Server Error</h4>
+    <p>Occurs when the backend fails to process the request due to an internal issue.</p>
+    <pre><code>{
+  "error": "Unable to process the chat request."
+}</code></pre>
+
+    <hr>
+
+    <h2>2. Health Check Endpoint</h2>
+    <p><strong>URL:</strong> <code>/health</code><br>
+    <strong>Method:</strong> <code>GET</code></p>
+    <p>Used to check if the backend service is running.</p>
+
+    <p><strong>Example Response:</strong></p>
+    <pre><code>{
+  "status": "healthy"
+}</code></pre>
+
+    <hr>
+
+    <h2>Integration Tips for Frontend Developer</h2>
+    <ol>
+        <li><strong>Error Handling:</strong> Always wrap your API calls in <code>try/catch</code> and gracefully handle <code>400</code> and <code>500</code> status codes. Display user-friendly error messages if the backend responds with a 500 error.</li>
+        <li><strong>Loading States:</strong> Since RAG retrieval and LLM generation take time, ensure you show a clear loading indicator (e.g., typing indicator) while waiting for the <code>/api/chat</code> response.</li>
+        <li><strong>Markdown Rendering:</strong> The <code>reply</code> text may contain Markdown (e.g., bolding, bullet points). Ensure the frontend can render standard Markdown.</li>
+        <li><strong>Citations:</strong> You can display the <code>sources</code> as chips or clickable links below the chat response. Currently, <code>title</code> and <code>url</code> may hold the same string value based on the pipeline's structure.</li>
+    </ol>
+
+</body>
+</html>

@@ -19,7 +19,37 @@ def _init_resources():
         # Load the paraphrase-multilingual-MiniLM-L12-v2 model
         _model = SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")
 
-def get_context(user_question: str, top_k: int = 3) -> dict:
+DISEASE_KEYWORD_MAP = {
+    "dengue": "dengue",
+    "டெங்கு": "dengue",
+    "malaria": "malaria",
+    "மலேரியா": "malaria",
+    "tuberculosis": "tuberculosis",
+    "காசநோய்": "tuberculosis",
+    "tb": "tuberculosis",
+    "diarrhoea": "diarrhoeal_disease",
+    "diarrhea": "diarrhoeal_disease",
+    "வயிற்றுப்போக்கு": "diarrhoeal_disease",
+    "diabetes": "diabetes",
+    "நீரிழிவு": "diabetes",
+    "hypertension": "hypertension",
+    "blood pressure": "hypertension",
+    "உயர் இரத்த அழுத்தம்": "hypertension",
+    "hiv": "hiv",
+    "எச்.ஐ.வி": "hiv",
+    "typhoid": "typhoid",
+    "டைபாய்டு": "typhoid",
+    "chikungunya": "chikungunya",
+    "சிக்குன்குனியா": "chikungunya",
+    "flu": "flu_and_cold",
+    "cold": "flu_and_cold",
+    "சளி": "flu_and_cold",
+    "காய்ச்சல்": "flu_and_cold",
+    "nutrition": "nutrition",
+    "ஊட்டச்சத்து": "nutrition"
+}
+
+def get_context(user_question: str, top_k: int = 3, language: str = None) -> dict:
     """
     Embeds the user question and returns the top_k most relevant chunks from ChromaDB.
     """
@@ -32,10 +62,33 @@ def get_context(user_question: str, top_k: int = 3) -> dict:
         # Generate vector for the query
         query_vector = _model.encode([user_question], show_progress_bar=False).tolist()
         
+        user_question_lower = user_question.lower()
+        matched_ids = set()
+        for kw, d_id in DISEASE_KEYWORD_MAP.items():
+            if kw in user_question_lower:
+                matched_ids.add(d_id)
+        
+        conditions = []
+        if matched_ids:
+            if len(matched_ids) == 1:
+                conditions.append({"disease_id": list(matched_ids)[0]})
+            else:
+                conditions.append({"disease_id": {"$in": list(matched_ids)}})
+                
+        if language:
+            conditions.append({"lang": language})
+
+        where_filter = None
+        if len(conditions) == 1:
+            where_filter = conditions[0]
+        elif len(conditions) > 1:
+            where_filter = {"$and": conditions}
+
         # Query ChromaDB
         db_results = _collection.query(
             query_embeddings=query_vector,
-            n_results=top_k
+            n_results=top_k,
+            where=where_filter
         )
         
         formatted_results = []

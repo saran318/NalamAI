@@ -27,11 +27,26 @@ def build_chunks():
                 if key not in record or not record[key]:
                     raise ValueError(f"Missing or empty required field '{key}' in record '{disease_id}'")
                 
+                base_text = record[key]
+                disease_name = record.get(f'name_{lang}', disease_id)
+                if lang == 'ta':
+                    field_ta = {
+                        'symptoms': 'அறிகுறிகள்',
+                        'prevention': 'தடுப்பு முறைகள்',
+                        'when_to_seek_help': 'எப்போது மருத்துவ உதவி பெற வேண்டும்'
+                    }.get(field, field)
+                    context_prefix = f"[நோய்: {disease_name}, தலைப்பு: {field_ta}]"
+                else:
+                    field_en = field.replace('_', ' ').capitalize()
+                    context_prefix = f"[Disease: {disease_name}, Topic: {field_en}]"
+                
+                enhanced_text = f"{context_prefix} {base_text}"
+
                 chunk = {
                     "disease_id": disease_id,
                     "lang": lang,
                     "field": field,
-                    "text": record[key],
+                    "text": enhanced_text,
                     "source": source
                 }
                 chunks.append(chunk)

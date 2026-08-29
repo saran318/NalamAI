@@ -1,0 +1,17 @@
+--- English ---
+{
+  "status": "success",
+  "results": []
+}
+
+--- Tamil ---
+{
+  "status": "success",
+  "results": []
+}
+
+--- Out of Scope ---
+{
+  "status": "success",
+  "results": []
+}

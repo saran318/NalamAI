@@ -6,7 +6,7 @@ An AI-powered public health and disease-awareness chatbot.
 
 * Frontend: React
 * Backend: Flask + Gemini API
-* Knowledge Base: FAISS + NVIDIA NIM (coming soon)
+* Knowledge Base: Multilingual ChromaDB + Data Pipeline
 
 ## Setup
 

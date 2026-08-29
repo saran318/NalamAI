@@ -106,5 +106,29 @@
     "when_to_seek_help_en": "Consult a healthcare professional if you experience sudden fever and severe joint pain, especially if you live in or have travelled to an area where the virus is known to circulate.",
     "when_to_seek_help_ta": "திடீர் காய்ச்சல் மற்றும் கடுமையான மூட்டு வலியை நீங்கள் சந்தித்தால் மருத்துவரை அணுகவும், குறிப்பாக வைரஸ் பரவுவதாக அறியப்படும் பகுதியில் நீங்கள் வசித்தாலோ அல்லது பயணம் செய்திருந்தாலோ.",
     "source": "World Health Organization (WHO) - Chikungunya fact sheet - https://www.who.int/news-room/fact-sheets/detail/chikungunya"
+  },
+  {
+    "id": "flu_and_cold",
+    "name_en": "Flu & Cold",
+    "name_ta": "காய்ச்சல் மற்றும் சளி",
+    "symptoms_en": "Common symptoms include a runny or stuffy nose, sore throat, cough, congestion, slight body aches, mild headache, sneezing, and low-grade fever.",
+    "symptoms_ta": "மூக்கு ஒழுகுதல் அல்லது அடைப்பு, தொண்டை வலி, இருமல், சளி, லேசான உடல் வலி, லேசான தலைவலி, தும்மல் மற்றும் குறைந்த காய்ச்சல் ஆகியவை பொதுவான அறிகுறிகளாகும்.",
+    "prevention_en": "Wash your hands often, avoid close contact with sick people, don't touch your face with unwashed hands, and get the annual flu vaccine.",
+    "prevention_ta": "அடிக்கடி கைகளைக் கழுவவும், நோய்வாய்ப்பட்டவர்களுடன் நெருங்கிய தொடர்பைத் தவிர்க்கவும், கழுவாத கைகளால் உங்கள் முகத்தைத் தொடாதீர்கள், மேலும் ஆண்டுதோறும் காய்ச்சல் தடுப்பூசியைப் பெறுங்கள்.",
+    "when_to_seek_help_en": "Seek medical attention if symptoms last longer than 10 days, if you have a high fever, shortness of breath, chest pain, or severe weakness.",
+    "when_to_seek_help_ta": "அறிகுறிகள் 10 நாட்களுக்கு மேல் நீடித்தால், அதிக காய்ச்சல், மூச்சுத் திணறல், நெஞ்சு வலி அல்லது கடுமையான பலவீனம் இருந்தால் மருத்துவ உதவியை நாடவும்.",
+    "source": "World Health Organization (WHO) - Influenza (Seasonal) fact sheet - https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)"
+  },
+  {
+    "id": "nutrition",
+    "name_en": "Nutrition",
+    "name_ta": "ஊட்டச்சத்து",
+    "symptoms_en": "Poor nutrition can lead to fatigue, weak immune system, stunted growth, muscle weakness, and increased risk of chronic diseases like diabetes and heart disease.",
+    "symptoms_ta": "மோசமான ஊட்டச்சத்து சோர்வு, பலவீனமான நோயெதிர்ப்பு அமைப்பு, வளர்ச்சி குறைபாடு, தசை பலவீனம் மற்றும் நீரிழிவு மற்றும் இதய நோய் போன்ற நாட்பட்ட நோய்களின் அபாயத்தை அதிகரிக்கும்.",
+    "prevention_en": "Maintain a balanced diet rich in fruits, vegetables, whole grains, and lean proteins. Stay hydrated and limit intake of processed foods, excess sugar, and salt.",
+    "prevention_ta": "பழங்கள், காய்கறிகள், முழு தானியங்கள் மற்றும் மெலிதான புரதங்கள் நிறைந்த சீரான உணவை உட்கொள்ளவும். போதுமான அளவு தண்ணீர் குடிக்கவும், பதப்படுத்தப்பட்ட உணவுகள், அதிக சர்க்கரை மற்றும் உப்பைத் தவிர்க்கவும்.",
+    "when_to_seek_help_en": "Consult a healthcare professional or registered dietitian if you experience unexplained weight loss or gain, severe fatigue, or need a personalized diet plan for a medical condition.",
+    "when_to_seek_help_ta": "விளக்க முடியாத எடை குறைவு அல்லது அதிகரிப்பு, கடுமையான சோர்வு போன்றவற்றை நீங்கள் அனுபவித்தால், அல்லது மருத்துவ நிலைக்கு தனிப்பயனாக்கப்பட்ட உணவுத் திட்டம் தேவைப்பட்டால் மருத்துவர் அல்லது பதிவு செய்யப்பட்ட உணவியல் நிபுணரை அணுகவும்.",
+    "source": "World Health Organization (WHO) - Healthy diet fact sheet - https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
   }
 ]

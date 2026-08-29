@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@layer base {
+  :root {
+    --primary-teal: #0F9D8A;
+    --primary-teal-hover: #0C8575;
+    --bg-main: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --soft-mint: #E8F7F3;
+    --soft-blue: #DBEAFE;
+    --primary-text: #172554;
+    --muted-text: #475569;
+    --warning-bg: #FEE2E2;
+    --warning-text: #991B1B;
+    --success: #10B981;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", "Noto Sans Tamil", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--primary-text);
+  }
+
+  /* Tamil font enhancement */
+  [lang="ta"], .font-tamil {
+    font-family: "Noto Sans Tamil", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: 0.015em;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  /* Ensure Tamil headings and titles have comfortable breathing room for upper/lower vowel glyphs */
+  [lang="ta"] h1, [lang="ta"] h2, [lang="ta"] h3, [lang="ta"] h4,
+  .font-tamil h1, .font-tamil h2, .font-tamil h3, .font-tamil h4 {
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Custom focus ring for high accessibility */
+*:focus-visible {
+  outline: 2px solid #0F9D8A;
+  outline-offset: 2px;
+}
+

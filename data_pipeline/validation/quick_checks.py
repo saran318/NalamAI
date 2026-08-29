@@ -24,6 +24,9 @@ EXPECTED_IDS = [
     "diarrhoeal_disease",
     "diabetes",
     "hypertension",
+    "hiv",
+    "typhoid",
+    "chikungunya",
 ]
 ENGLISH_FIELDS = ["name_en", "symptoms_en", "prevention_en", "when_to_seek_help_en"]
 TAMIL_FIELDS = ["name_ta", "symptoms_ta", "prevention_ta", "when_to_seek_help_ta"]
@@ -60,7 +63,7 @@ def check_all():
         }
 
     checks = {
-        "Records": isinstance(records, list) and len(records) == 6,
+        "Records": isinstance(records, list) and len(records) == len(EXPECTED_IDS),
         "Required fields": True,
         "Unique IDs": True,
         "English content": True,
@@ -82,7 +85,7 @@ def check_all():
         return {**checks, "overall": False, "details": ["knowledge_base.json is not a JSON list."]}
 
     actual_ids = [record.get("id") for record in records]
-    if len(records) != 6:
+    if len(records) != len(EXPECTED_IDS):
         checks["Records"] = False
     if len(actual_ids) != len(set(actual_ids)):
         checks["Unique IDs"] = False

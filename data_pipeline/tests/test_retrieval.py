@@ -43,7 +43,7 @@ class TestRetrievalContract(unittest.TestCase):
     def test_default_signature_supports_user_question_and_top_k(self):
         import inspect
         signature = inspect.signature(retrieve.get_context)
-        self.assertEqual(list(signature.parameters.keys()), ["user_question", "top_k"])
+        self.assertEqual(list(signature.parameters.keys()), ["user_question", "top_k", "language"])
         self.assertEqual(signature.parameters["top_k"].default, 3)
 
     def test_english_query_returns_successful_results(self):
@@ -138,7 +138,7 @@ class TestRetrievalContract(unittest.TestCase):
         self.assertIs(retrieve._collection, first_collection)
 
     def test_tamil_unicode_is_returned_in_python_strings(self):
-        result = retrieve.get_context("டெங்கு காய்ச்சலின் அறிகுறிகள் என்ன?", top_k=3)
+        result = retrieve.get_context("டெங்கு காய்ச்சலின் அறிகுறிகள் என்ன?", top_k=3, language="ta")
         for item in result["results"]:
             self.assertRegex(item["text"], r"[\u0B80-\u0BFF]", "Tamil text should remain valid Tamil Unicode in the returned Python string.")
             self.assertIsNotNone(TAMIL_RE.search(item["text"]))

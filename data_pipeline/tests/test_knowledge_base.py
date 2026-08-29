@@ -26,6 +26,8 @@ EXPECTED_IDS = [
     "hiv",
     "typhoid",
     "chikungunya",
+    "flu_and_cold",
+    "nutrition",
 ]
 ENGLISH_FIELDS = [
     "name_en",
