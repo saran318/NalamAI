@@ -3,7 +3,7 @@
 **Last Audited:** 2026-11-28  
 **Git Branch:** `main...origin/main`  
 **Untracked Files at Audit:** `PROJECT_OVERVIEW.md` (plus newly added `PROJECT_STATE.md`, `AGENT_RULES.md`, `ARCHITECTURE.md`)  
-**Current Phase:** Railway (Flask Backend) + Firebase Hosting (React Frontend) Migration Complete (Verified Locally; Ready for Cloud Deploy)
+**Current Phase:** Northflank (Flask Backend) + Firebase Hosting (React Frontend) Deployment Ready (Local Config Verified; Ready for Cloud Deploy)
 
 ---
 
@@ -69,8 +69,8 @@
 - [ ] **Doctor-Prescription Upload & OCR** — **Temporarily removed** (deferred to a future phase). Removed `backend/app/routes/prescription.py`, `backend/app/services/{file_validator,ocr_service,prescription_parser}.py`, `backend/tests/test_prescription.py`, `Nalam_Frontend/src/api/prescription.ts`, `Nalam_Frontend/src/components/Prescription/`, and `pytesseract`/`Pillow`/`OCR_LANGUAGES`. Current application does not provide prescription upload or OCR.
 - [x] **Analytics Foundation** (`Nalam_Frontend/src/analytics/analytics.ts`) — Privacy-safe foundation complete (`ANALYTICS_TRANSMISSION_ENABLED = false`)
 - [x] **Mobile Responsiveness & Floating Telegram Icon** (`Nalam_Frontend/src/App.tsx`, `ChatWorkspace.tsx`, `FloatingTelegramButton.tsx`, `HealthTopics.tsx`, etc.) — Complete & verified across `320px–1280px`
-- [x] **Integration & Regression Testing** (Phase 6) — Backend (`57/57`), Data Pipeline (`70/70`), Frontend (`tsc --noEmit` + `vite build`), `railway.toml`, and `docker compose config` verified
-- [x] **Railway + Firebase Hosting Deployment Prep** (Phase 7) — `railway.toml`, `backend/Dockerfile` (`$PORT`, `HF_HOME`), `Nalam_Frontend/firebase.json`, public/legal/error pages (`/about`, `/disclaimer`, `/privacy`, `/terms`, `/credits`, `/limits`, `/contact`, `/500`, `/503`, `404`), backend security middleware, and `DEPLOYMENT.md` complete (live cloud deploy not executed)
+- [x] **Integration & Regression Testing** (Phase 6) — Backend (`57/57`), Data Pipeline (`70/70`), Frontend (`tsc --noEmit` + `vite build`), and `docker compose config` verified
+- [x] **Northflank + Firebase Hosting Deployment Prep** (Phase 7) — `backend/Dockerfile` (dynamic `$PORT`, `HF_HOME`, non-root `nalamai`), `Nalam_Frontend/firebase.json`, public/legal/error pages (`/about`, `/disclaimer`, `/privacy`, `/terms`, `/credits`, `/limits`, `/contact`, `/500`, `/503`, `404`), backend security middleware (`FRONTEND_ORIGINS` exact CORS, rate limiter, 64 KB limit), and `DEPLOYMENT.md` complete (`railway.toml` removed; live cloud deploy not executed)
 
 ---
 

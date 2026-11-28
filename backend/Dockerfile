@@ -42,10 +42,10 @@ EXPOSE 5000
 
 # Run with gunicorn: 1 worker + 4 threads keeps SentenceTransformer + embedded ChromaDB loaded once
 # timeout 120 allows long-running model inference
-# Shell form so Railway dynamic $PORT is respected; defaults to 5000 if unset
+# Shell form so Northflank dynamic $PORT is respected; defaults to 5000 if unset
 CMD ["sh", "-c", "exec gunicorn -w 1 --threads 4 -b 0.0.0.0:${PORT:-5000} --timeout 120 run:app"]
 
 # HEALTHCHECK: verify the /health endpoint is responsive using Python urllib so no curl dependency needed
-# Uses ${PORT:-5000} so Railway can override via env var; falls back to 5000 locally
+# Uses ${PORT:-5000} so Northflank can override via env var; falls back to 5000 locally
 HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=3 \
   CMD python3 -c "import os, urllib.request; port = os.environ.get('PORT', '5000'); urllib.request.urlopen(f'http://localhost:{port}/health').read()"

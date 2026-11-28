@@ -1,8 +1,8 @@
-# NalamAI — Railway + Firebase Hosting Deployment Guide
+# NalamAI — Northflank + Firebase Hosting Deployment Guide
 
 ## 1. Architecture Overview
 
-NalamAI runs as a split cloud deployment with automatic HTTPS on both tiers:
+NalamAI runs as a split cloud deployment with managed HTTPS on both tiers:
 
 ```text
                     PUBLIC INTERNET
@@ -14,7 +14,7 @@ NalamAI runs as a split cloud deployment with automatic HTTPS on both tiers:
                      HTTPS API
                           |
                           v
-               Railway Public HTTPS URL
+              Northflank Public HTTPS URL
              (Dynamic $PORT -> Gunicorn)
                           |
                           v
@@ -25,76 +25,81 @@ NalamAI runs as a split cloud deployment with automatic HTTPS on both tiers:
           ChatService    RAG       Telegram
              |            |
          Gemini/Groq   ChromaDB
-                    (Railway Volume)
+                  (Northflank Volume)
 ```
 
-- **Frontend:** React 19 + Vite + TypeScript hosted on **Firebase Hosting** (`Nalam_Frontend/firebase.json`).
-- **Backend:** **Flask** served by **Gunicorn** (`-w 1 --threads 4 -b 0.0.0.0:${PORT:-5000} --timeout 120`) inside Docker (`backend/Dockerfile`) on **Railway** (`railway.toml`).
+- **Frontend:** React 19 + Vite + TypeScript + Tailwind CSS 4 hosted on **Firebase Hosting** (`Nalam_Frontend/firebase.json`).
+- **Backend:** **Flask** served by **Gunicorn** (`-w 1 --threads 4 -b 0.0.0.0:${PORT:-5000} --timeout 120`) inside Docker (`backend/Dockerfile`) on **Northflank**.
 - **AI & RAG:** Gemini primary + Groq fallback, embedded **ChromaDB** (`data_pipeline/data/chroma_store`, `health_knowledge` collection), and `paraphrase-multilingual-MiniLM-L12-v2` embeddings.
-- **No Cloudflare, ngrok, or Tailscale Funnel** is used.
+- **Preserved Routes:** `/health`, `/api/chat`, `/api/chat/stream` (SSE), `/telegram/info`, `/telegram/webhook`.
+
+*(Note: Railway-specific configuration `railway.toml` was removed when migrating to Northflank; `docker-compose.yml` remains available for local container verification.)*
 
 ---
 
 ## 2. Prerequisites
 
-- **Railway Account & CLI** (or GitHub-connected Railway project).
+- **Northflank Account** with GitHub integration connected to `https://github.com/saran318/NalamAI`.
 - **Firebase CLI** (`npm install -g firebase-tools`) and Node.js `>= 20`.
 - **API Credentials:** Gemini API keys, Groq API key, and Telegram Bot token.
-- **Verified Pre-Built Knowledge Base:** `data_pipeline/data/chroma_store/` (`186` chunks across `31` diseases in `health_knowledge`).
+- **Pre-Built Knowledge Base:** `data_pipeline/data/knowledge_base.json` and `data_pipeline/data/chunks.json` (`186` chunks across `31` diseases for `health_knowledge`).
 
 ---
 
-## 3. Railway Backend Configuration (`railway.toml` + `backend/Dockerfile`)
+## 3. Northflank Service & GitHub Integration Setup
 
-`railway.toml` at the repository root configures Railway:
-
-```toml
-[build]
-builder = "DOCKERFILE"
-dockerfilePath = "backend/Dockerfile"
-
-[deploy]
-healthcheckPath = "/health"
-healthcheckTimeout = 180
-restartPolicyType = "ON_FAILURE"
-restartPolicyMaxRetries = 5
-```
-
-`backend/Dockerfile` highlights:
-- Runs as non-root user `nalamai`.
-- Binds Gunicorn to Railway's dynamic `$PORT`:
-  `CMD ["sh", "-c", "exec gunicorn -w 1 --threads 4 -b 0.0.0.0:${PORT:-5000} --timeout 120 run:app"]`
-- Sets `ENV HF_HOME=/home/nalamai/.cache/huggingface` for SentenceTransformer model caching.
-- Healthcheck probes `GET /health`, which returns HTTP `200` JSON `{"status": "healthy", "service": "nalamai-backend"}`.
+1. In Northflank, create a **Combined Service** (Build + Deploy) connected via **GitHub Integration**:
+   - **Repository:** `https://github.com/saran318/NalamAI`
+   - **Branch:** `main`
+2. **Build Configuration (Dockerfile):**
+   - **Build Type:** `Dockerfile`
+   - **Dockerfile Path:** `backend/Dockerfile`
+   - **Docker Build Context:** `.` (repository root — required so `backend/Dockerfile` can copy both `backend/` and `data_pipeline/`)
+3. **Port & Networking:**
+   - Northflank dynamically injects `PORT` at runtime.
+   - `backend/Dockerfile` binds Gunicorn to `0.0.0.0:${PORT:-5000}` and exposes container port `5000` (configure Northflank's HTTP port to match or use Northflank's `PORT` env injection with public HTTPS enabled).
+4. **Health Check:**
+   - **Path:** `/health`
+   - **Protocol:** HTTP
+   - **Initial Delay / Timeout:** Allow up to `90s–180s` on cold start for `paraphrase-multilingual-MiniLM-L12-v2` model preload.
+   - `GET /health` returns HTTP `200` JSON `{"status": "healthy", "service": "nalamai-backend"}`.
 
 ---
 
-## 4. Railway Persistent Volume Configuration (ChromaDB)
+## 4. Northflank Persistent Volume Configuration (ChromaDB)
 
-ChromaDB runs embedded inside the backend container (never exposed as a public database port).
+ChromaDB runs embedded inside the backend container (never exposed as a public database port). Do **not** rely on ephemeral container storage for ChromaDB.
 
-1. In your Railway service, attach a **Railway Volume** mounted at:
-   ```text
-   /app/data_pipeline/data/chroma_store
-   ```
-2. **Important — First-Time Volume Seeding:**
-   - Attaching an empty Railway Volume at `/app/data_pipeline/data/chroma_store` overlays the directory baked into the Docker image.
-   - On first deploy, seed the volume with the existing `data_pipeline/data/chroma_store/` files (or run `python -m data_pipeline.pipeline.build_index` once inside the Railway shell if starting from an empty volume). **Do not** run destructive resets on an already-populated volume.
-3. **Optional HuggingFace Model Cache Volume:**
-   - If your Railway plan supports a second volume or you want faster cold starts without re-downloading `paraphrase-multilingual-MiniLM-L12-v2`, mount a cache volume at `/home/nalamai/.cache/huggingface` (`HF_HOME`).
+1. In your Northflank service, create and attach a **Persistent Volume**:
+   - **Container Mount Path:** `/app/data_pipeline/data/chroma_store`
+   - **Permissions:** Container runs as non-root user `nalamai` (created via `useradd -m nalamai`, UID `1000` in `python:3.11-slim`). Ensure the volume mount is writable by `nalamai` (UID `1000`).
+2. **Seeding Initial ChromaDB Data into the Volume:**
+   - Mounting an empty Northflank Persistent Volume at `/app/data_pipeline/data/chroma_store` overlays the directory in the container image.
+   - On first deploy, open a shell in the running Northflank container (Northflank **Exec / Shell** tab) and build the `health_knowledge` collection once from the tracked `chunks.json`:
+     ```bash
+     cd /app
+     python -m data_pipeline.pipeline.build_index
+     ```
+   - Verify `186` records exist in `health_knowledge`:
+     ```bash
+     python -c "import chromadb; c=chromadb.PersistentClient(path='/app/data_pipeline/data/chroma_store'); col=c.get_collection('health_knowledge'); print(col.name, col.count())"
+     ```
+   - Subsequent deployments preserve the data on the persistent volume without recreating or deleting existing records.
+3. **Optional HuggingFace Cache Volume:**
+   - `backend/Dockerfile` sets `ENV HF_HOME=/home/nalamai/.cache/huggingface`. You may optionally mount a second cache volume there to avoid re-downloading SentenceTransformer weights on container restarts.
 
 ---
 
-## 5. Railway Environment Variables
+## 5. Required Northflank Environment Variables & Secrets
 
-Configure these variables in the Railway service dashboard (never commit secrets to Git):
+Configure these in Northflank's **Environment Variables** (mark API keys/tokens as **Secrets**; never commit `.env` files):
 
 ```env
 # RAG
 RAG_TOP_K=5
 MOCK_MODE=false
 
-# CORS: exact Firebase Hosting origin(s), comma-separated, no trailing slash
+# CORS: exact Firebase Hosting origin(s), comma-separated, no trailing slash (no wildcard *)
 FRONTEND_ORIGINS=https://YOUR_FIREBASE_PROJECT.web.app,https://YOUR_FIREBASE_PROJECT.firebaseapp.com
 
 # Rate limiting & payload size
@@ -102,10 +107,10 @@ RATE_LIMIT_ENABLED=true
 RATE_LIMIT_CHAT_PER_MINUTE=30
 MAX_CONTENT_LENGTH_BYTES=65536
 
-# Trust Railway's reverse proxy hop for real client IP
+# Trust Northflank's reverse proxy hop for real client IP
 TRUST_PROXY_COUNT=1
 
-# AI keys (Railway Secrets)
+# AI keys (Northflank Secrets)
 GEMINI_API_KEY_1=your_gemini_api_key_1
 GEMINI_API_KEY_2=your_gemini_api_key_2
 GEMINI_MODEL=gemini-3.6-flash
@@ -117,27 +122,18 @@ TELEGRAM_BOT_TOKEN=your_telegram_bot_token
 TELEGRAM_WEBHOOK_SECRET_TOKEN=your_webhook_secret_token
 ```
 
-Note: Railway automatically injects `PORT` at runtime; do not hardcode `PORT` unless overriding locally.
+Note: Northflank injects `PORT` dynamically; do not hardcode `PORT` in production unless required by your Northflank port mapping.
 
 ---
 
-## 6. Deploying the Backend to Railway
+## 6. Firebase Hosting Frontend Configuration
 
-1. Create a new Railway project from the repository (or link via `railway link`).
-2. Verify `railway.toml` is detected and `backend/Dockerfile` builds cleanly.
-3. Attach the persistent volume at `/app/data_pipeline/data/chroma_store`.
-4. Set all environment variables from Section 5.
-5. Deploy and verify Railway's healthcheck passes on `GET /health`.
-6. Copy the generated Railway public HTTPS URL (e.g. `https://your-nalamai-backend.up.railway.app`).
+Firebase Hosting configuration (`Nalam_Frontend/firebase.json`), `.firebaserc.example`, SPA rewrites (`** -> /index.html`), and build scripts remain unchanged.
 
----
-
-## 7. Deploying the Frontend to Firebase Hosting
-
-1. Copy `Nalam_Frontend/.firebaserc.example` to `Nalam_Frontend/.firebaserc` and set your Firebase project ID.
-2. Copy `Nalam_Frontend/.env.production.example` to `Nalam_Frontend/.env.production` and set your Railway public HTTPS URL:
+1. Copy `Nalam_Frontend/.firebaserc.example` to `Nalam_Frontend/.firebaserc` with your Firebase project ID.
+2. Copy `Nalam_Frontend/.env.production.example` to `Nalam_Frontend/.env.production` and set `VITE_API_BASE_URL` to your Northflank service's public HTTPS URL:
    ```env
-   VITE_API_BASE_URL=https://your-nalamai-backend.up.railway.app
+   VITE_API_BASE_URL=https://YOUR_NORTHFLANK_SERVICE_URL
    VITE_TELEGRAM_BOT_URL=
    ```
    Never place backend secrets (`GEMINI_API_KEY_*`, `GROQ_API_KEY`, `TELEGRAM_BOT_TOKEN`) in any `VITE_*` variable.
@@ -149,23 +145,22 @@ Note: Railway automatically injects `PORT` at runtime; do not hardcode `PORT` un
    npm run build
    firebase deploy --only hosting
    ```
-4. `Nalam_Frontend/firebase.json` serves `dist/`, applies `Cache-Control: no-cache` on `/index.html`, immutable caching on `/assets/**`, and SPA rewrites `** -> /index.html` so direct navigation to `/about`, `/disclaimer`, `/privacy`, `/terms`, `/credits`, `/limits`, `/contact`, `/500`, `/503`, and unknown routes (`404`) works on refresh.
 
 ---
 
-## 8. Telegram Bot Integration
+## 7. Telegram Bot Integration
 
 - `GET /telegram/info` returns `{ configured, username, url }` for the frontend floating Telegram button and `/contact` page.
-- `POST /telegram/webhook` receives Telegram Bot updates; register the Railway HTTPS webhook URL:
+- `POST /telegram/webhook` receives Telegram Bot updates; register the Northflank HTTPS webhook URL:
   ```bash
   curl -X POST "https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/setWebhook" \
-    -d "url=https://your-nalamai-backend.up.railway.app/telegram/webhook" \
+    -d "url=https://YOUR_NORTHFLANK_SERVICE_URL/telegram/webhook" \
     -d "secret_token=<TELEGRAM_WEBHOOK_SECRET_TOKEN>"
   ```
 
 ---
 
-## 9. Security Controls Summary
+## 8. Security Controls Summary
 
 | Control | Implementation |
 |---|---|
@@ -179,9 +174,7 @@ Note: Railway automatically injects `PORT` at runtime; do not hardcode `PORT` un
 
 ---
 
-## 10. Local Docker Verification
-
-To test the container stack locally with Docker Compose:
+## 9. Local Docker Verification
 
 ```bash
 docker compose config
@@ -193,33 +186,33 @@ docker compose up -d
 
 ---
 
-## 11. Post-Deploy Verification Checklist
+## 10. Post-Deploy Verification Checklist
 
 ```bash
 # 1. Health check
-curl -i https://your-nalamai-backend.up.railway.app/health
+curl -i https://YOUR_NORTHFLANK_SERVICE_URL/health
 
 # 2. CORS preflight from Firebase Hosting origin
-curl -i -X OPTIONS https://your-nalamai-backend.up.railway.app/api/chat \
+curl -i -X OPTIONS https://YOUR_NORTHFLANK_SERVICE_URL/api/chat \
   -H "Origin: https://YOUR_FIREBASE_PROJECT.web.app" \
   -H "Access-Control-Request-Method: POST"
 
 # 3. Non-streaming chat
-curl -i -X POST https://your-nalamai-backend.up.railway.app/api/chat \
+curl -i -X POST https://YOUR_NORTHFLANK_SERVICE_URL/api/chat \
   -H "Content-Type: application/json" \
   -d '{"message":"What are symptoms of dengue?","lang":"en"}'
 
 # 4. Streaming chat (SSE)
-curl -N -X POST https://your-nalamai-backend.up.railway.app/api/chat/stream \
+curl -N -X POST https://YOUR_NORTHFLANK_SERVICE_URL/api/chat/stream \
   -H "Content-Type: application/json" \
   -d '{"message":"What are symptoms of dengue?","lang":"en"}'
 ```
 
 ---
 
-## 12. Troubleshooting & Rollback
+## 11. Troubleshooting & Rollback
 
-- **Cold-start healthcheck timeout:** Downloading `paraphrase-multilingual-MiniLM-L12-v2` can take up to ~90s; `railway.toml` sets `healthcheckTimeout = 180`.
-- **CORS blocked:** Verify `FRONTEND_ORIGINS` in Railway matches the exact Firebase Hosting URL (no trailing slash).
-- **HTTP `429` for all users:** Ensure `TRUST_PROXY_COUNT=1` is set in Railway so `ProxyFix` reads the client's `X-Forwarded-For` IP.
-- **Rollback:** Use Railway's deployment rollback in the dashboard for the backend and `firebase hosting:rollback` for the frontend.
+- **Cold-start healthcheck timeout:** Downloading `paraphrase-multilingual-MiniLM-L12-v2` can take up to ~90s; configure Northflank healthcheck initial delay accordingly.
+- **CORS blocked:** Verify `FRONTEND_ORIGINS` in Northflank matches the exact Firebase Hosting URL (no trailing slash).
+- **HTTP `429` for all users:** Ensure `TRUST_PROXY_COUNT=1` is set in Northflank so `ProxyFix` reads the client's `X-Forwarded-For` IP.
+- **Rollback:** Roll back the service revision in the Northflank dashboard for the backend and run `firebase hosting:rollback` for the frontend.
