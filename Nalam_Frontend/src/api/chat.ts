@@ -39,17 +39,25 @@ export async function sendChatMessage(payload: ChatApiRequest): Promise<ChatApiR
     throw new Error(validation.error || 'Invalid request payload');
   }
 
-  const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-  const response = await fetch(`${baseUrl}/api/chat`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      message: payload.message.trim(),
-      lang: payload.lang || CHAT_VALIDATION_RULES.DEFAULT_LANG,
-    }),
-  });
+  const baseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/+$/, '');
+  let response: Response;
+  try {
+    response = await fetch(`${baseUrl}/api/chat`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        message: payload.message.trim(),
+        lang: payload.lang || CHAT_VALIDATION_RULES.DEFAULT_LANG,
+      }),
+    });
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new Error('Unable to connect to NalamAI. Check your internet connection and try again.');
+    }
+    throw error;
+  }
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
@@ -74,17 +82,25 @@ export async function sendChatMessageStream(
     throw new Error(validation.error || 'Invalid request payload');
   }
 
-  const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
-  const response = await fetch(`${baseUrl}/api/chat/stream`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      message: payload.message.trim(),
-      lang: payload.lang || CHAT_VALIDATION_RULES.DEFAULT_LANG,
-    }),
-  });
+  const baseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/+$/, '');
+  let response: Response;
+  try {
+    response = await fetch(`${baseUrl}/api/chat/stream`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        message: payload.message.trim(),
+        lang: payload.lang || CHAT_VALIDATION_RULES.DEFAULT_LANG,
+      }),
+    });
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new Error('Unable to connect to NalamAI. Check your internet connection and try again.');
+    }
+    throw error;
+  }
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
@@ -100,7 +116,16 @@ export async function sendChatMessageStream(
   let buffer = '';
 
   while (true) {
-    const { done, value } = await reader.read();
+    let result: ReadableStreamReadResult<Uint8Array>;
+    try {
+      result = await reader.read();
+    } catch (error) {
+      if (error instanceof TypeError) {
+        throw new Error('The connection was interrupted while receiving the response. Please try again.');
+      }
+      throw error;
+    }
+    const { done, value } = result;
     if (done) break;
 
     buffer += decoder.decode(value, { stream: true });

@@ -64,6 +64,10 @@ export const enTranslations: TranslationSchema = {
     viewAll: 'View all',
     viewGuide: 'View Guidance',
     learnMore: 'Explore Topic',
+    searchLabel: 'Search health topics',
+    searchPlaceholder: 'Search topics in English or Tamil',
+    resultsCount: 'Showing {count} of {total} topics',
+    noResults: 'No health topics match your search.',
   },
   chatWorkspace: {
     title: 'Nalam AI Chat',

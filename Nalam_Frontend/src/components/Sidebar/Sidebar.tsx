@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../../i18n/useTranslation';
 import { AnimatedText } from '../common/AnimatedText';
+import { NalamLogo } from '../common/NalamLogo';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 export type SidebarNavItem = 'home' | 'new-chat' | 'topics' | 'saved' | 'disclaimer' | 'about';
@@ -28,7 +29,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onNewChat,
   onScrollToSection,
 }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const prefersReducedMotion = usePrefersReducedMotion();
 
   const navItems: Array<{
@@ -97,10 +98,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <aside
       id="nalam-sidebar-navigation"
       aria-label={t.sidebar.mainSidebarAriaLabel}
-      className="w-52 xl:w-56 flex flex-col justify-between p-2 shrink-0 h-full overflow-y-auto"
+      className="flex h-full w-full shrink-0 flex-col justify-between overflow-y-auto p-2 md:w-44 lg:w-52 xl:w-56"
     >
       {/* Primary Navigation Menu */}
-      <nav className="space-y-1.5 pt-1" aria-label={t.sidebar.navItemsAriaLabel}>
+      <div className="space-y-2 pt-1">
+        <div className="px-2 pb-1">
+          <NalamLogo size="sm" id="sidebar-nalam-logo" />
+        </div>
+        <nav className="space-y-1.5" aria-label={t.sidebar.navItemsAriaLabel}>
         {navItems.map((item) => {
           const Icon = item.icon;
           const isSelected = activeItem === item.id;
@@ -114,7 +119,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onClick={item.action}
               whileHover={!prefersReducedMotion ? { x: 2 } : {}}
               whileTap={!prefersReducedMotion ? { scale: 0.98 } : {}}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 text-left cursor-pointer ${
+              className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold transition-all duration-150 cursor-pointer ${
                 isSelected
                   ? 'bg-[#E8F7F3] text-[#0F9D8A]'
                   : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
@@ -125,19 +130,48 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   isSelected ? 'text-[#0F9D8A]' : 'text-[#64748B]'
                 }`}
               />
-              <span className="truncate flex-1 min-w-0 leading-normal">
+              <span className="min-w-0 flex-1 break-words leading-normal">
                 <AnimatedText as="span">{item.label}</AnimatedText>
               </span>
             </motion.button>
           );
         })}
-      </nav>
+        </nav>
+      </div>
 
       {/* Bottom Section: Verified Health Info Card + Copyright */}
       <div className="pt-4 space-y-4">
+        <details className="group rounded-xl border border-[#E2E8F0] bg-white px-3">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-[#475569] marker:hidden">
+            <span>{language === 'ta' ? 'தகவல் மற்றும் சட்டம்' : 'Info & Legal'}</span>
+            <span aria-hidden="true" className="text-[#0F9D8A] transition-transform group-open:rotate-180">⌄</span>
+          </summary>
+          <nav
+            aria-label={language === 'ta' ? 'தகவல் மற்றும் சட்ட இணைப்புகள்' : 'Information and legal links'}
+            className="grid grid-cols-2 gap-1 border-t border-[#E2E8F0] py-2"
+          >
+            {[
+              { href: '/about', en: 'About', ta: 'பற்றி' },
+              { href: '/disclaimer', en: 'Disclaimer', ta: 'மறுப்புரை' },
+              { href: '/privacy', en: 'Privacy', ta: 'தனியுரிமை' },
+              { href: '/terms', en: 'Terms', ta: 'விதிமுறைகள்' },
+              { href: '/credits', en: 'Sources', ta: 'ஆதாரங்கள்' },
+              { href: '/limits', en: 'Limits', ta: 'வரம்புகள்' },
+              { href: '/contact', en: 'Contact', ta: 'தொடர்பு' },
+            ].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-11 min-w-0 items-center rounded-lg px-1 text-[11px] text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F9D8A]"
+              >
+                {language === 'ta' ? link.ta : link.en}
+              </a>
+            ))}
+          </nav>
+        </details>
         <div
           id="sidebar-trust-card"
-          className="p-3.5 bg-[#E8F7F3]/70 border border-[#CCFBF1] rounded-2xl text-left space-y-2"
+          className="space-y-2 rounded-2xl border border-[#CCFBF1] bg-[#E8F7F3]/70 p-3.5 text-left"
         >
           <div className="w-7 h-7 rounded-xl bg-white flex items-center justify-center text-[#0F9D8A] shadow-2xs">
             <ShieldCheck className="w-4 h-4 text-[#0F9D8A]" aria-hidden="true" />

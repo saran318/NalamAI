@@ -1,0 +1,281 @@
+[
+  {
+    "disease_id": "dengue",
+    "name_en": "Dengue",
+    "name_ta": "டெங்கு",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Dengue and severe dengue fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "malaria",
+    "name_en": "Malaria",
+    "name_ta": "மலேரியா",
+    "url_en": "https://www.who.int/news-room/fact-sheets/malaria",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Malaria fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "tuberculosis",
+    "name_en": "Tuberculosis",
+    "name_ta": "காசநோய்",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Tuberculosis fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "diarrhoeal_disease",
+    "name_en": "Diarrhoeal disease",
+    "name_ta": "வயிற்றுப்போக்கு நோய்",
+    "url_en": "https://www.who.int/en/news-room/fact-sheets/detail/diarrhoeal-disease",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Diarrhoeal disease fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "diabetes",
+    "name_en": "Diabetes",
+    "name_ta": "நீரிழிவு நோய்",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Diabetes fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "hypertension",
+    "name_en": "Hypertension",
+    "name_ta": "உயர் இரத்த அழுத்தம்",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Hypertension fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "hiv",
+    "name_en": "HIV",
+    "name_ta": "எச்.ஐ.வி",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - HIV and AIDS fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "typhoid",
+    "name_en": "Typhoid",
+    "name_ta": "டைபாய்டு",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Typhoid fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "chikungunya",
+    "name_en": "Chikungunya",
+    "name_ta": "சikkunikuniya",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/chikungunya",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Chikungunya fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "flu_and_cold",
+    "name_en": "Flu & Cold",
+    "name_ta": "காய்ச்சல் மற்றும் சளி",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Influenza (Seasonal) fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "nutrition",
+    "name_en": "Nutrition",
+    "name_ta": "ஊட்டசசத்து",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Healthy diet fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "covid_19",
+    "name_en": "COVID-19",
+    "name_ta": "கொரோனா வைரஸ் நோய்",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/coronavirus-disease-(covid-19)",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Coronavirus disease (COVID-19) fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "asthma",
+    "name_en": "Asthma",
+    "name_ta": "ஆஸ்துமா",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/asthma",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Asthma fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "stroke",
+    "name_en": "Stroke",
+    "name_ta": "பக்கவாதம்",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/stroke",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Stroke fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "chickenpox",
+    "name_en": "Chickenpox",
+    "name_ta": "சின்னம்மை",
+    "url_en": "https://www.nhs.uk/conditions/chickenpox/",
+    "url_ta": null,
+    "source_label": "NHS - Chickenpox",
+    "enabled": true
+  },
+  {
+    "disease_id": "rabies",
+    "name_en": "Rabies",
+    "name_ta": "வெறிநாய்க்கடி நோய்",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Rabies fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "copd",
+    "name_en": "COPD",
+    "name_ta": "நாள்பட்ட நுரையீரல் அடைப்பு நோய்",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Chronic obstructive pulmonary disease (COPD) fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "coronary_artery_disease",
+    "name_en": "Coronary Artery Disease",
+    "name_ta": "இதயத் தமனி நோய்",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Cardiovascular diseases (CVDs) fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "cancer",
+    "name_en": "Cancer",
+    "name_ta": "புற்றுநோய்",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/cancer",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Cancer fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "chronic_kidney_disease",
+    "name_en": "Chronic Kidney Disease",
+    "name_ta": "நாள்பட்ட சிறுநீரக நோய்",
+    "url_en": "https://www.who.int/health-topics/kidney-disease",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Kidney disease health topic",
+    "enabled": true
+  },
+  {
+    "disease_id": "anaemia",
+    "name_en": "Anaemia",
+    "name_ta": "இரத்த சோகை",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Anaemia fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "influenza",
+    "name_en": "Influenza",
+    "name_ta": "இன்ஃப்ளூயன்சா",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Influenza (Seasonal) fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "urinary_tract_infection",
+    "name_en": "Urinary Tract Infection",
+    "name_ta": "சிறுநீர்ப் பாதைத் தொற்று",
+    "url_en": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+    "url_ta": null,
+    "source_label": "NHS - Urinary tract infections (UTIs)",
+    "enabled": true
+  },
+  {
+    "disease_id": "fungal_skin_infections",
+    "name_en": "Fungal Skin Infections",
+    "name_ta": "பூஞ்சைத் தோல் தொற்று",
+    "url_en": "https://www.nhs.uk/conditions/ringworm/",
+    "url_ta": null,
+    "source_label": "NHS - Ringworm and fungal skin infections",
+    "enabled": true
+  },
+  {
+    "disease_id": "scabies",
+    "name_en": "Scabies",
+    "name_ta": "சொறி சிரங்கு",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/scabies",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Scabies fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "conjunctivitis",
+    "name_en": "Conjunctivitis",
+    "name_ta": "கண் இமைப்படல அழற்சி",
+    "url_en": "https://www.nhs.uk/conditions/conjunctivitis/",
+    "url_ta": null,
+    "source_label": "NHS - Conjunctivitis",
+    "enabled": true
+  },
+  {
+    "disease_id": "hepatitis_a",
+    "name_en": "Hepatitis A",
+    "name_ta": "கல்லீரல் அழற்சி வகை A",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Hepatitis A fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "hepatitis_b",
+    "name_en": "Hepatitis B",
+    "name_ta": "கல்லீரல் அழற்சி வகை B",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Hepatitis B fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "hepatitis_c",
+    "name_en": "Hepatitis C",
+    "name_ta": "கல்லீரல் அழற்சி வகை C",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Hepatitis C fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "pneumonia",
+    "name_en": "Pneumonia",
+    "name_ta": "நுரையீரல் அழற்சி",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/pneumonia",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Pneumonia fact sheet",
+    "enabled": true
+  },
+  {
+    "disease_id": "leptospirosis",
+    "name_en": "Leptospirosis",
+    "name_ta": "எலிக்காய்ச்சல்",
+    "url_en": "https://www.who.int/news-room/fact-sheets/detail/leptospirosis",
+    "url_ta": null,
+    "source_label": "World Health Organization (WHO) - Leptospirosis fact sheet",
+    "enabled": true
+  }
+]

@@ -24,7 +24,7 @@ export const Hero: React.FC = () => {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] },
+      transition: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] as const },
     },
   };
 
@@ -35,14 +35,14 @@ export const Hero: React.FC = () => {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="shrink-0 w-full p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-[#EFF6FF]/60 via-[#F8FAFC] to-[#F0FDF4]/70 border border-[#E2E8F0] shadow-2xs text-left relative overflow-hidden flex items-center justify-between gap-4"
+      className="relative flex w-full shrink-0 flex-col items-start justify-between gap-2 overflow-hidden rounded-3xl border border-[#E2E8F0] bg-gradient-to-r from-[#EFF6FF]/60 via-[#F8FAFC] to-[#F0FDF4]/70 p-4 text-left shadow-2xs sm:gap-4 sm:p-5 lg:flex-row lg:items-center lg:p-6"
     >
       {/* Left Text content */}
-      <div className="space-y-3 flex-1 min-w-0 relative z-10">
+      <div className="relative z-10 w-full min-w-0 flex-1 space-y-3 lg:w-auto">
         <motion.h1
           id="hero-title"
           variants={itemVariants}
-          className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight leading-[1.25] sm:leading-[1.2]"
+          className="text-2xl font-extrabold leading-[1.25] tracking-tight text-[#0F172A] sm:text-3xl sm:leading-[1.2]"
         >
           <AnimatedText as="span">{t.hero.title}</AnimatedText>
           <br />
@@ -62,14 +62,14 @@ export const Hero: React.FC = () => {
       {/* Right AI Health Assistant Robot Illustration */}
       <motion.div
         variants={itemVariants}
-        className="shrink-0 relative w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 -mr-2 sm:-mr-4 -mb-5 sm:-mb-6 flex items-end justify-center pointer-events-none select-none z-10"
+        className="relative z-10 mt-1 flex h-32 w-32 shrink-0 items-end justify-center self-center pointer-events-none select-none sm:h-36 sm:w-36 lg:mt-0 lg:h-52 lg:w-52 lg:self-auto xl:h-64 xl:w-64"
         aria-hidden="true"
       >
         {/* Soft Healthcare Aura / Backdrop */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 sm:w-48 sm:h-48 md:w-56 md:h-56 bg-gradient-to-tr from-[#CCFBF1]/80 via-[#E0F2FE]/70 to-[#F0FDF4]/60 rounded-full blur-[2px] -z-10" />
+        <div className="absolute left-1/2 top-1/2 -z-10 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#CCFBF1]/80 via-[#E0F2FE]/70 to-[#F0FDF4]/60 blur-[2px] sm:h-32 sm:w-32 lg:h-48 lg:w-48" />
 
         {/* Floating Health ECG Pulse Badge (top-right of assistant) */}
-        <div className="absolute top-1 right-2 sm:top-2 sm:right-4 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 border border-[#CCFBF1] shadow-xs flex items-center justify-center -z-10">
+        <div className="absolute right-2 top-1 -z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#CCFBF1] bg-white/90 shadow-xs sm:right-4 sm:top-2 sm:h-11 sm:w-11">
           <svg className="w-5 h-5 text-[#0F9D8A]" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
           </svg>
@@ -86,7 +86,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Floating Bilingual Badge (Tamil + English) */}
-        <div className="absolute bottom-16 -left-1 sm:bottom-20 sm:left-1 px-2 py-0.5 rounded-full bg-white/95 border border-[#E2E8F0] shadow-xs flex items-center gap-1 -z-10">
+        <div className="absolute -left-1 bottom-10 -z-10 flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-white/95 px-2 py-0.5 shadow-xs sm:bottom-12 sm:left-1">
           <span className="w-1.5 h-1.5 rounded-full bg-[#0F9D8A] animate-pulse" />
           <span className="text-[10px] font-semibold text-[#0F9D8A] tracking-tight">தமிழ் • EN</span>
         </div>

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion } from 'motion/react';
 import { useLanguage } from '../../i18n/useTranslation';
 import { AnimatedText } from '../common/AnimatedText';
@@ -211,7 +211,7 @@ export const HealthTopics: React.FC<HealthTopicsProps> = ({ onSelectTopic, onSel
       </div>
 
       {/* 4x2 Grid of Health Topic Cards */}
-      <div className="grid grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         {HEALTH_TOPICS_CARDS.map((topic) => {
           const title = language === 'ta' ? topic.taTitle : topic.enTitle;
 
@@ -255,6 +255,7 @@ export const HealthTopics: React.FC<HealthTopicsProps> = ({ onSelectTopic, onSel
     </section>
   );
 };
+
 
 
 

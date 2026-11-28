@@ -68,7 +68,7 @@ export const QuickQuestions: React.FC<QuickQuestionsProps> = ({ onSelectQuestion
       </div>
 
       {/* 2x2 Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         {QUICK_QUESTIONS_CONFIG.map((item) => {
           const title = item.getTitle(t);
           const question = item.getQuestion(t);
@@ -96,7 +96,7 @@ export const QuickQuestions: React.FC<QuickQuestionsProps> = ({ onSelectQuestion
                     }
                   : {}
               }
-              className="group text-left p-3.5 bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#0F9D8A]/50 rounded-2xl shadow-2xs hover:shadow-xs transition-all duration-150 flex items-start gap-3 cursor-pointer"
+              className="group flex min-h-11 min-w-0 items-start gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-3.5 text-left shadow-2xs transition-all duration-150 hover:border-[#0F9D8A]/50 hover:bg-[#F8FAFC] hover:shadow-xs cursor-pointer"
             >
               {/* Colored Circular Icon */}
               <div

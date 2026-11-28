@@ -1,0 +1,35 @@
+# Docker ignore file for NalamAI project
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Flask
+instance/
+.site-local/
+
+# Data pipeline
+data_pipeline/__pycache__/
+data_pipeline/.pytest_cache/
+data_pipeline/validation/quick_checks.py
+
+# Environment
+.env
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+*.txt
+test_*.py
+*_test.py
+
+# Docker
+docker-compose.yml

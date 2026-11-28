@@ -64,6 +64,10 @@ export const taTranslations: TranslationSchema = {
     viewAll: 'அனைத்தும்',
     viewGuide: 'வழிகாட்டியைப் பார்க்க',
     learnMore: 'மேலும் அறிய',
+    searchLabel: 'சுகாதார தலைப்புகளைத் தேடுங்கள்',
+    searchPlaceholder: 'தமிழ் அல்லது ஆங்கிலத்தில் தேடுங்கள்',
+    resultsCount: '{total} தலைப்புகளில் {count} காட்டப்படுகிறது',
+    noResults: 'உங்கள் தேடலுக்கு ஏற்ற சுகாதாரத் தலைப்புகள் இல்லை.',
   },
   chatWorkspace: {
     title: 'நலம் AI உரையாடல்',

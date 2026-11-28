@@ -5,17 +5,27 @@ def test_health(client):
     response = client.get("/health")
 
     assert response.status_code == 200
-    assert response.get_json() == {"status": "healthy"}
+    data = response.get_json()
+    assert data is not None
+    assert data["status"] == "healthy"
+    assert data["service"] == "nalamai-backend"
 
 
 def test_valid_english_request(client):
     with patch("app.routes.chat.ChatService.process_message") as service:
         service.return_value = {"reply": "English reply", "lang": "en", "sources": []}
 
-        response = client.post("/api/chat", json={"message": "What are the symptoms of dengue?", "lang": "en"})
+        response = client.post(
+            "/api/chat",
+            json={"message": "What are the symptoms of dengue?", "lang": "en"},
+        )
 
     assert response.status_code == 200
-    assert response.get_json() == {"reply": "English reply", "lang": "en", "sources": []}
+    assert response.get_json() == {
+        "reply": "English reply",
+        "lang": "en",
+        "sources": [],
+    }
     service.assert_called_once_with("What are the symptoms of dengue?", "en")
 
 
@@ -23,7 +33,9 @@ def test_valid_tamil_request(client):
     with patch("app.routes.chat.ChatService.process_message") as service:
         service.return_value = {"reply": "தமிழ் பதில்", "lang": "ta", "sources": []}
 
-        response = client.post("/api/chat", json={"message": "டெங்கு அறிகுறிகள் என்ன?", "lang": "ta"})
+        response = client.post(
+            "/api/chat", json={"message": "டெங்கு அறிகுறிகள் என்ன?", "lang": "ta"}
+        )
 
     assert response.status_code == 200
     assert response.get_json() == {"reply": "தமிழ் பதில்", "lang": "ta", "sources": []}
@@ -80,7 +92,9 @@ def test_successful_response_structure(client):
     with patch("app.routes.chat.ChatService.process_message") as service:
         service.return_value = result
 
-        response = client.post("/api/chat", json={"message": "How can I prevent dengue?"})
+        response = client.post(
+            "/api/chat", json={"message": "How can I prevent dengue?"}
+        )
 
     assert response.status_code == 200
     assert response.get_json() == result

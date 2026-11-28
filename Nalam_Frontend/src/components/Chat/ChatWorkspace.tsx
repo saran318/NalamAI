@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Send,
+  ArrowUp,
   Sparkles,
   RotateCcw,
   Info,
@@ -26,6 +26,7 @@ import { sendChatMessage, sendChatMessageStream } from '../../api/chat';
 import { CHAT_VALIDATION_RULES } from '../../api/types';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import type { StructuredAiResponse, Source } from '../../types';
+import { FloatingTelegramButton } from './FloatingTelegramButton';
 
 export interface ChatMessage {
   id: string;
@@ -153,21 +154,31 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
           );
         }
       );
-    } catch (_err: unknown) {
+    } catch (error: unknown) {
+      const errorText = error instanceof Error && error.message.trim()
+        ? error.message
+        : language === 'ta'
+          ? 'சேவையை அணுக முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'
+          : t.chatWorkspace.errorMessage;
       setMessages((prev) => {
-        // If it failed completely without yielding text, show the error bubble
-        const existingMsg = prev.find((m) => m.id === messageId);
-        if (existingMsg && !existingMsg.text) {
-           return prev.filter(m => m.id !== messageId).concat([{
+        const existingMsg = prev.find((message) => message.id === messageId);
+        const retainedMessages = existingMsg?.text
+          ? prev.map((message) =>
+              message.id === messageId ? { ...message, isStreaming: false } : message
+            )
+          : prev.filter((message) => message.id !== messageId);
+
+        return [
+          ...retainedMessages,
+          {
             id: `error-${Date.now()}`,
             sender: 'ai',
             isError: true,
             userQuery: queryText,
-            text: t.chatWorkspace.errorMessage,
+            text: errorText,
             timestamp,
-          }]);
-        }
-        return prev; // If it failed mid-stream, keep what we have
+          },
+        ];
       });
     } finally {
       setIsLoading(false);
@@ -266,8 +277,6 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
         className="px-4 sm:px-5 py-3.5 border-b border-[#F1F5F9] bg-white flex items-center justify-between shrink-0"
       >
         <div className="flex items-center gap-3">
-          <NalamLogo size="md" variant="subtle" id="chat-workspace-nalam-logo" />
-
           <div>
             <h2 className="font-bold text-sm text-[#0F172A] tracking-tight">
               <AnimatedText as="span">{t.chatWorkspace.title}</AnimatedText>
@@ -374,11 +383,15 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
         </div>
       )}
 
-      {/* 2. Chat Messages Area (Independently Scrollable) */}
-      <div
-        id="chat-messages-scroll-container"
-        className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#F8FAFC]/40"
-      >
+      {/* 2. Chat Messages Area (Independently Scrollable) + Floating Telegram Button */}
+      <div className="relative flex-1 min-h-0 flex flex-col">
+        <div className="absolute bottom-3 right-3 z-20">
+          <FloatingTelegramButton />
+        </div>
+        <div
+          id="chat-messages-scroll-container"
+          className="flex-1 overflow-y-auto p-4 sm:p-5 pb-16 space-y-4 bg-[#F8FAFC]/40"
+        >
         {/* Initial Approved Welcome Message Bubble */}
         <div className="flex items-start gap-3">
           <NalamLogo size="sm" variant="subtle" className="mt-0.5" />
@@ -434,7 +447,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                     <AlertTriangle className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="space-y-2 flex-1">
-                    <div className="p-4 rounded-2xl rounded-tl-xs bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-xs sm:text-sm space-y-2">
+                    <div role="alert" className="p-4 rounded-2xl rounded-tl-xs bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-xs sm:text-sm space-y-2">
                       <p className="font-medium">{msg.text || t.chatWorkspace.errorMessage}</p>
                       <button
                         type="button"
@@ -603,6 +616,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
         )}
 
         <div ref={messagesEndRef} />
+        </div>
       </div>
 
       {/* 3. Quick Suggestion Pills & Persistent Chat Composer (Anchored to Bottom) */}
@@ -635,7 +649,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
             e.preventDefault();
             handleSendMessage();
           }}
-          className="relative flex items-center bg-[#F8FAFC] rounded-full border border-[#CBD5E1] focus-within:border-[#0F9D8A] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#0F9D8A]/15 pl-3.5 pr-1.5 py-1.5 transition-all duration-150"
+          className="relative flex items-center bg-[#F8FAFC] rounded-full border border-[#CBD5E1] focus-within:border-[#94A3B8] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#172554]/10 pl-3.5 pr-1.5 py-1.5 transition-all duration-150"
         >
           {/* Active Language Badge */}
           <span className="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#E2E8F0]/70 text-[#475569] uppercase select-none mr-1.5">
@@ -677,7 +691,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
               aria-label={t.accessibility.sendAriaLabel}
               className="w-8 h-8 rounded-full bg-[#0F9D8A] hover:bg-[#0D8A79] disabled:bg-[#E2E8F0] text-white disabled:text-[#94A3B8] flex items-center justify-center shadow-2xs transition-colors cursor-pointer disabled:cursor-not-allowed shrink-0"
             >
-              <Send className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUp className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </form>

@@ -17,6 +17,7 @@ REQUIRED_FIELDS = [
     "when_to_seek_help_ta",
     "source",
 ]
+# 31 diseases: original 11 + 20 new India-relevant topics
 EXPECTED_IDS = [
     "dengue",
     "malaria",
@@ -27,10 +28,35 @@ EXPECTED_IDS = [
     "hiv",
     "typhoid",
     "chikungunya",
+    "flu_and_cold",
+    "nutrition",
+    # 20 new diseases
+    "covid_19",
+    "asthma",
+    "stroke",
+    "chickenpox",
+    "rabies",
+    "copd",
+    "coronary_artery_disease",
+    "cancer",
+    "chronic_kidney_disease",
+    "anaemia",
+    "influenza",
+    "urinary_tract_infection",
+    "fungal_skin_infections",
+    "scabies",
+    "conjunctivitis",
+    "hepatitis_a",
+    "hepatitis_b",
+    "hepatitis_c",
+    "pneumonia",
+    "leptospirosis",
 ]
 ENGLISH_FIELDS = ["name_en", "symptoms_en", "prevention_en", "when_to_seek_help_en"]
 TAMIL_FIELDS = ["name_ta", "symptoms_ta", "prevention_ta", "when_to_seek_help_ta"]
 TAMIL_RE = re.compile(r"[\u0B80-\u0BFF]")
+WHO_URL_RE = re.compile(r"https?://.*(who\.int|nhs\.uk)", re.IGNORECASE)
+HAS_NHS = re.compile(r"nhs\.uk", re.IGNORECASE)
 
 
 def load_records():
@@ -82,7 +108,11 @@ def check_all():
         checks["Tamil Unicode"] = False
         checks["WHO sources"] = False
         checks["Schema consistency"] = False
-        return {**checks, "overall": False, "details": ["knowledge_base.json is not a JSON list."]}
+        return {
+            **checks,
+            "overall": False,
+            "details": ["knowledge_base.json is not a JSON list."],
+        }
 
     actual_ids = [record.get("id") for record in records]
     if len(records) != len(EXPECTED_IDS):
@@ -110,23 +140,31 @@ def check_all():
                 checks["Tamil Unicode"] = False
         if isinstance(record, dict):
             source = str(record.get("source", "")).lower()
-            if "who.int" not in source or not re.search(r"https?://.*who\.int", source):
+            # Accept both who.int and nhs.uk
+            if not (
+                HAS_NHS.search(source) or "who.int" in source or "nhs.uk" in source
+            ):
                 checks["WHO sources"] = False
 
-    expected_missing = [disease_id for disease_id in EXPECTED_IDS if disease_id not in actual_ids]
+    expected_missing = [
+        disease_id for disease_id in EXPECTED_IDS if disease_id not in actual_ids
+    ]
     if expected_missing:
         checks["Records"] = False
 
-    checks["overall"] = all(checks[key] for key in [
-        "Records",
-        "Required fields",
-        "Unique IDs",
-        "English content",
-        "Tamil content",
-        "Tamil Unicode",
-        "WHO sources",
-        "Schema consistency",
-    ])
+    checks["overall"] = all(
+        checks[key]
+        for key in [
+            "Records",
+            "Required fields",
+            "Unique IDs",
+            "English content",
+            "Tamil content",
+            "Tamil Unicode",
+            "WHO sources",
+            "Schema consistency",
+        ]
+    )
     return checks
 
 

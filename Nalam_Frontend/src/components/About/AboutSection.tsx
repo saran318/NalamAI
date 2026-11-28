@@ -32,9 +32,9 @@ export const AboutSection: React.FC = () => {
       </div>
 
       {/* 3 Core Pillars */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-3">
         {/* Pillar 1: Bilingual */}
-        <div className="p-3 rounded-xl bg-[#F0FDF4]/70 border border-[#DCFCE7] space-y-1">
+        <div className="min-w-0 space-y-1 rounded-xl border border-[#DCFCE7] bg-[#F0FDF4]/70 p-3">
           <div className="flex items-center gap-1.5 font-bold text-xs text-[#15803D]">
             <Globe className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
             <AnimatedText as="span">{t.aboutSection.featureBilingualTitle}</AnimatedText>
@@ -45,7 +45,7 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Pillar 2: Evidence */}
-        <div className="p-3 rounded-xl bg-[#EFF6FF]/70 border border-[#DBEAFE] space-y-1">
+        <div className="min-w-0 space-y-1 rounded-xl border border-[#DBEAFE] bg-[#EFF6FF]/70 p-3">
           <div className="flex items-center gap-1.5 font-bold text-xs text-[#1D4ED8]">
             <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
             <AnimatedText as="span">{t.aboutSection.featureEvidenceTitle}</AnimatedText>
@@ -56,7 +56,7 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Pillar 3: Privacy */}
-        <div className="p-3 rounded-xl bg-[#FAF5FF]/70 border border-[#F3E8FF] space-y-1">
+        <div className="min-w-0 space-y-1 rounded-xl border border-[#F3E8FF] bg-[#FAF5FF]/70 p-3">
           <div className="flex items-center gap-1.5 font-bold text-xs text-[#7E22CE]">
             <Sparkles className="w-3.5 h-3.5 text-[#9333EA] shrink-0" />
             <AnimatedText as="span">{t.aboutSection.featurePrivacyTitle}</AnimatedText>
@@ -80,7 +80,7 @@ export const AboutSection: React.FC = () => {
           <a
             href="tel:108"
             id="about-emergency-call-link"
-            className="inline-flex items-center gap-1 font-bold text-[11px] text-[#DC2626] hover:underline pt-0.5"
+            className="inline-flex min-h-11 flex-wrap items-center gap-1 pt-0.5 text-left text-[11px] font-bold text-[#DC2626] hover:underline"
           >
             <PhoneCall className="w-3 h-3 text-[#DC2626]" />
             <AnimatedText as="span">{t.aboutSection.emergencyAction}</AnimatedText>

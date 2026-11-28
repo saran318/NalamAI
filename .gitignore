@@ -1,0 +1,40 @@
+# Environment & secrets
+.env
+.env.local
+.env.production
+.env.*.local
+!.env.example
+!.env.production.example
+.firebaserc
+!.firebaserc.example
+deploy/nginx/certs/*.pem
+deploy/nginx/certs/*.key
+
+# Python & caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+backend/test_out.txt
+
+# Node / Frontend
+node_modules/
+Nalam_Frontend/dist/
+Nalam_Frontend/build/
+coverage/
+*.log
+
+# ChromaDB runtime data & vector stores
+data_pipeline/data/chroma_store/
+*.db
+*.sqlite3
+*.index
+
+# Local tooling / scratch artifacts
+.playwright-mcp/
+graphify-out/
+body.txt
+.DS_Store

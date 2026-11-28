@@ -1,4 +1,5 @@
 import os
+import re
 import chromadb
 from sentence_transformers import SentenceTransformer
 
@@ -46,7 +47,57 @@ DISEASE_KEYWORD_MAP = {
     "சளி": "flu_and_cold",
     "காய்ச்சல்": "flu_and_cold",
     "nutrition": "nutrition",
-    "ஊட்டச்சத்து": "nutrition"
+    "ஊட்டச்சத்து": "nutrition",
+    "covid-19": "covid_19",
+    "covid": "covid_19",
+    "coronavirus": "covid_19",
+    "கொரோனா": "covid_19",
+    "asthma": "asthma",
+    "ஆஸ்துமா": "asthma",
+    "stroke": "stroke",
+    "பக்கவாதம்": "stroke",
+    "chickenpox": "chickenpox",
+    "varicella": "chickenpox",
+    "சின்னம்மை": "chickenpox",
+    "rabies": "rabies",
+    "வெறிநாய்க்கடி": "rabies",
+    "copd": "copd",
+    "நாள்பட்ட நுரையீரல் அடைப்பு": "copd",
+    "coronary artery": "coronary_artery_disease",
+    "heart disease": "coronary_artery_disease",
+    "angina": "coronary_artery_disease",
+    "இதயத் தமனி": "coronary_artery_disease",
+    "cancer": "cancer",
+    "புற்றுநோய்": "cancer",
+    "chronic kidney": "chronic_kidney_disease",
+    "kidney disease": "chronic_kidney_disease",
+    "சிறுநீரக நோய்": "chronic_kidney_disease",
+    "anaemia": "anaemia",
+    "anemia": "anaemia",
+    "இரத்த சோகை": "anaemia",
+    "influenza": "influenza",
+    "இன்ஃப்ளூயன்சா": "influenza",
+    "urinary tract infection": "urinary_tract_infection",
+    "uti": "urinary_tract_infection",
+    "சிறுநீர்ப் பாதைத் தொற்று": "urinary_tract_infection",
+    "fungal skin": "fungal_skin_infections",
+    "ringworm": "fungal_skin_infections",
+    "பூஞ்சைத் தோல் தொற்று": "fungal_skin_infections",
+    "scabies": "scabies",
+    "சொறி சிரங்கு": "scabies",
+    "conjunctivitis": "conjunctivitis",
+    "pink eye": "conjunctivitis",
+    "கண் இமைப்படல அழற்சி": "conjunctivitis",
+    "hepatitis a": "hepatitis_a",
+    "கல்லீரல் அழற்சி வகை a": "hepatitis_a",
+    "hepatitis b": "hepatitis_b",
+    "கல்லீரல் அழற்சி வகை b": "hepatitis_b",
+    "hepatitis c": "hepatitis_c",
+    "கல்லீரல் அழற்சி வகை c": "hepatitis_c",
+    "pneumonia": "pneumonia",
+    "நுரையீரல் அழற்சி": "pneumonia",
+    "leptospirosis": "leptospirosis",
+    "எலிக்காய்ச்சல்": "leptospirosis",
 }
 
 def get_context(user_question: str, top_k: int = 3, language: str = None) -> dict:
@@ -65,7 +116,10 @@ def get_context(user_question: str, top_k: int = 3, language: str = None) -> dic
         user_question_lower = user_question.lower()
         matched_ids = set()
         for kw, d_id in DISEASE_KEYWORD_MAP.items():
-            if kw in user_question_lower:
+            if kw.isascii():
+                if re.search(r"\b" + re.escape(kw) + r"\b", user_question_lower):
+                    matched_ids.add(d_id)
+            elif re.search(r"(?<![\u0B80-\u0BFF])" + re.escape(kw), user_question_lower):
                 matched_ids.add(d_id)
         
         conditions = []

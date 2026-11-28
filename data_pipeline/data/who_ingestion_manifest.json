@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "sources": {
+    "dengue:en": {
+      "disease_id": "dengue",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+      "title": "Dengue",
+      "published_date": "21 August 2025 Reading time:",
+      "content_hash": "63d7a8fd3847f17f33ac516cdd5b218f417e6f56b0196940a2b0c0c3d4d33fa1",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "dengue_en_symptoms",
+        "dengue_en_prevention",
+        "dengue_en_when_to_seek_help"
+      ]
+    },
+    "malaria:en": {
+      "disease_id": "malaria",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/malaria",
+      "title": "Fact sheets",
+      "published_date": "4 December 2025 Reading time:",
+      "content_hash": "6981a7807e9ca3b771c08e9fc2be305055424f0f201779b1c1ad0e947175bd3f",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "malaria_en_symptoms",
+        "malaria_en_prevention",
+        "malaria_en_when_to_seek_help"
+      ]
+    },
+    "tuberculosis:en": {
+      "disease_id": "tuberculosis",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+      "title": "Tuberculosis",
+      "published_date": "12 November 2026 Reading time:",
+      "content_hash": "42f7bac18b2c49019e53702f3556a87006b8b937a49d3de05f94fd142388e9b4",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "tuberculosis_en_symptoms",
+        "tuberculosis_en_prevention",
+        "tuberculosis_en_when_to_seek_help"
+      ]
+    },
+    "diarrhoeal_disease:en": {
+      "disease_id": "diarrhoeal_disease",
+      "lang": "en",
+      "url": "https://www.who.int/en/news-room/fact-sheets/detail/diarrhoeal-disease",
+      "title": "Diarrhoeal disease",
+      "published_date": "7 March 2024 Reading time:",
+      "content_hash": "bb1c671a561c5505065588246e5463c392ea551abc9b43c469708c48d6c82dd3",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "diarrhoeal_disease_en_symptoms",
+        "diarrhoeal_disease_en_prevention",
+        "diarrhoeal_disease_en_when_to_seek_help"
+      ]
+    },
+    "diabetes:en": {
+      "disease_id": "diabetes",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+      "title": "Diabetes",
+      "published_date": "11 November 2026 Reading time:",
+      "content_hash": "3aecdc99b360e003aa2dcb87720f1e46fc161963787d438c9c8f5a53c243bafb",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "diabetes_en_symptoms",
+        "diabetes_en_prevention",
+        "diabetes_en_when_to_seek_help"
+      ]
+    },
+    "hypertension:en": {
+      "disease_id": "hypertension",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+      "title": "Hypertension",
+      "published_date": "25 September 2025 Reading time:",
+      "content_hash": "feac9edfd9e069a21c4bdd56d2b0b100137beb6d7468956ee7a6106cae629d0c",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "hypertension_en_symptoms",
+        "hypertension_en_prevention",
+        "hypertension_en_when_to_seek_help"
+      ]
+    },
+    "hiv:en": {
+      "disease_id": "hiv",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+      "title": "HIV and AIDS",
+      "published_date": "27 July 2026 Reading time:",
+      "content_hash": "3bd55109db666915454e178bed642acdf991345756bd722effbc3e077780ef7f",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "hiv_en_symptoms",
+        "hiv_en_prevention",
+        "hiv_en_when_to_seek_help"
+      ]
+    },
+    "typhoid:en": {
+      "disease_id": "typhoid",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+      "title": "Typhoid",
+      "published_date": "30 March 2023 Reading time:",
+      "content_hash": "fa64772d8a723a6afb7519c66c4b56a46f5cbfba1d632a8baa4517fdda1f5c1d",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "typhoid_en_symptoms",
+        "typhoid_en_prevention",
+        "typhoid_en_when_to_seek_help"
+      ]
+    },
+    "chikungunya:en": {
+      "disease_id": "chikungunya",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/chikungunya",
+      "title": "Chikungunya",
+      "published_date": "14 April 2025 Reading time:",
+      "content_hash": "9918fd78499eb031fd2c810fb20a8c9fa95a357e9266d83c9fee6cd67fe798a2",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "chikungunya_en_symptoms",
+        "chikungunya_en_prevention",
+        "chikungunya_en_when_to_seek_help"
+      ]
+    },
+    "flu_and_cold:en": {
+      "disease_id": "flu_and_cold",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "title": "Influenza (seasonal)",
+      "published_date": "28 February 2025 Reading time:",
+      "content_hash": "5ee51a992d0d043952f559755615e3e9f7c3b8c7481c747a8d0627ec4f6bcece",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "flu_and_cold_en_symptoms",
+        "flu_and_cold_en_prevention",
+        "flu_and_cold_en_when_to_seek_help"
+      ]
+    },
+    "nutrition:en": {
+      "disease_id": "nutrition",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "title": "Healthy diet",
+      "published_date": "26 January 2026 Reading time:",
+      "content_hash": "d6396386b58e7100b12367703adcb7c8ca40185780b85965cd0c380cf1c0ebeb",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "nutrition_en_symptoms",
+        "nutrition_en_prevention",
+        "nutrition_en_when_to_seek_help"
+      ]
+    },
+    "covid_19:en": {
+      "disease_id": "covid_19",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/coronavirus-disease-(covid-19)",
+      "title": "Coronavirus disease (COVID-19)",
+      "published_date": "27 November 2025 Reading time:",
+      "content_hash": "c046336d6afb94eae7ff242ed7403576c28ffb9571b388e61370b3a9f508b8a8",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "covid_19_en_symptoms",
+        "covid_19_en_prevention",
+        "covid_19_en_when_to_seek_help"
+      ]
+    },
+    "asthma:en": {
+      "disease_id": "asthma",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/asthma",
+      "title": "Asthma",
+      "published_date": "28 April 2026 Reading time:",
+      "content_hash": "0bd2820fc5d94ea24455a436c8840dbf97ccd9258e7d99cb5b6f1ceaf59c45d5",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "asthma_en_symptoms",
+        "asthma_en_prevention",
+        "asthma_en_when_to_seek_help"
+      ]
+    },
+    "stroke:en": {
+      "disease_id": "stroke",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/stroke",
+      "title": "Stroke",
+      "published_date": "19 December 2025 Reading time:",
+      "content_hash": "ecb240d6433263813a221aa6fb9e692cc0bbef4a5d5a257126555ebbe97893d3",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "stroke_en_symptoms",
+        "stroke_en_prevention",
+        "stroke_en_when_to_seek_help"
+      ]
+    },
+    "chickenpox:en": {
+      "disease_id": "chickenpox",
+      "lang": "en",
+      "url": "https://www.nhs.uk/conditions/chickenpox/",
+      "title": "Chickenpox",
+      "published_date": "19 Oct 2017, 3:39 p.m.",
+      "content_hash": "eae8b3b44a31008dfb6883e1336bba0d473eab12e29599cfc3a1bf5d13a2068d",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "chickenpox_en_symptoms",
+        "chickenpox_en_prevention",
+        "chickenpox_en_when_to_seek_help"
+      ]
+    },
+    "rabies:en": {
+      "disease_id": "rabies",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+      "title": "Rabies",
+      "published_date": "17 September 2026 Reading time:",
+      "content_hash": "400bad2a309e04a31590f613952243319f49c9cd73527949dd3e4e7ea9c17b88",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "rabies_en_symptoms",
+        "rabies_en_prevention",
+        "rabies_en_when_to_seek_help"
+      ]
+    },
+    "copd:en": {
+      "disease_id": "copd",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+      "title": "Chronic obstructive pulmonary disease (COPD)",
+      "published_date": "10 June 2026 Reading time:",
+      "content_hash": "73996994c7f38a82fb5f7dd2f27463fec3cc5f1525c28281aae26deb060ee302",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "copd_en_symptoms",
+        "copd_en_prevention",
+        "copd_en_when_to_seek_help"
+      ]
+    },
+    "coronary_artery_disease:en": {
+      "disease_id": "coronary_artery_disease",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+      "title": "Cardiovascular diseases (CVDs)",
+      "published_date": "31 July 2025 Reading time:",
+      "content_hash": "1a9e3eec7e3b1e86c7ff15534f6ecd77a5ec2be7f0ee8835292a1b9f47ac06f0",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "coronary_artery_disease_en_symptoms",
+        "coronary_artery_disease_en_prevention",
+        "coronary_artery_disease_en_when_to_seek_help"
+      ]
+    },
+    "cancer:en": {
+      "disease_id": "cancer",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/cancer",
+      "title": "Cancer",
+      "published_date": "3 July 2026 Reading time:",
+      "content_hash": "74344b1d4852614dbfc81d65a32d35cf5ff99a409f63fb5cc70486ad3bf5753b",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "cancer_en_symptoms",
+        "cancer_en_prevention",
+        "cancer_en_when_to_seek_help"
+      ]
+    },
+    "chronic_kidney_disease:en": {
+      "disease_id": "chronic_kidney_disease",
+      "lang": "en",
+      "url": "https://www.who.int/health-topics/kidney-disease",
+      "title": "Health topics",
+      "published_date": null,
+      "content_hash": "e5749bd679fc6138045feddedee54bff27031ecb0ae2cc4c44afd8794739ba6f",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "chronic_kidney_disease_en_symptoms",
+        "chronic_kidney_disease_en_prevention",
+        "chronic_kidney_disease_en_when_to_seek_help"
+      ]
+    },
+    "anaemia:en": {
+      "disease_id": "anaemia",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+      "title": "Anaemia",
+      "published_date": "10 February 2025 Reading time:",
+      "content_hash": "cbedc389bf3e3e363c45d2f65adb7dbee0255be292aac03ca0459c5242162bc2",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "anaemia_en_symptoms",
+        "anaemia_en_prevention",
+        "anaemia_en_when_to_seek_help"
+      ]
+    },
+    "influenza:en": {
+      "disease_id": "influenza",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "title": "Influenza (seasonal)",
+      "published_date": "28 February 2025 Reading time:",
+      "content_hash": "5ee51a992d0d043952f559755615e3e9f7c3b8c7481c747a8d0627ec4f6bcece",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "influenza_en_symptoms",
+        "influenza_en_prevention",
+        "influenza_en_when_to_seek_help"
+      ]
+    },
+    "urinary_tract_infection:en": {
+      "disease_id": "urinary_tract_infection",
+      "lang": "en",
+      "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+      "title": "Urinary tract infections (UTIs)",
+      "published_date": "18 Oct 2017, 3:45 p.m.",
+      "content_hash": "8e957543eb969ef1fad0f04dc3a0d399c7b60c14a1b1b0761cd31f35d4620505",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "urinary_tract_infection_en_symptoms",
+        "urinary_tract_infection_en_prevention",
+        "urinary_tract_infection_en_when_to_seek_help"
+      ]
+    },
+    "fungal_skin_infections:en": {
+      "disease_id": "fungal_skin_infections",
+      "lang": "en",
+      "url": "https://www.nhs.uk/conditions/ringworm/",
+      "title": "Ringworm",
+      "published_date": "20 Oct 2017, 12:19 p.m.",
+      "content_hash": "0af271a8b1137434bd5d3f28ab7f2fadbc09ef487c01fcb2d39b63293de93471",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "fungal_skin_infections_en_symptoms",
+        "fungal_skin_infections_en_prevention",
+        "fungal_skin_infections_en_when_to_seek_help"
+      ]
+    },
+    "scabies:en": {
+      "disease_id": "scabies",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/scabies",
+      "title": "Scabies",
+      "published_date": "31 May 2023 Reading time:",
+      "content_hash": "18463c4741dbaa601e000692e38eb26e410cbbddd82d910f15f59e5e83b137da",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "scabies_en_symptoms",
+        "scabies_en_prevention",
+        "scabies_en_when_to_seek_help"
+      ]
+    },
+    "conjunctivitis:en": {
+      "disease_id": "conjunctivitis",
+      "lang": "en",
+      "url": "https://www.nhs.uk/conditions/conjunctivitis/",
+      "title": "Conjunctivitis",
+      "published_date": "19 Oct 2017, 4:42 p.m.",
+      "content_hash": "d3ec392177bf6be7199cd50aa34d0f4846e54527c4f9945cc136b85493970359",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "conjunctivitis_en_symptoms",
+        "conjunctivitis_en_prevention",
+        "conjunctivitis_en_when_to_seek_help"
+      ]
+    },
+    "hepatitis_a:en": {
+      "disease_id": "hepatitis_a",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a",
+      "title": "Hepatitis A",
+      "published_date": "28 July 2026 Reading time:",
+      "content_hash": "0a1a47d0b6e3beaf6f458be5c0eb8b7d48236fe7fc1c802ba66818556fbf64e0",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "hepatitis_a_en_symptoms",
+        "hepatitis_a_en_prevention",
+        "hepatitis_a_en_when_to_seek_help"
+      ]
+    },
+    "hepatitis_b:en": {
+      "disease_id": "hepatitis_b",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+      "title": "Hepatitis B",
+      "published_date": "28 July 2026 Reading time:",
+      "content_hash": "ce60daa6ab3fc400da9b9bec0ab548a75f7157e4b6258dd53cc99e404b522880",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "hepatitis_b_en_symptoms",
+        "hepatitis_b_en_prevention",
+        "hepatitis_b_en_when_to_seek_help"
+      ]
+    },
+    "hepatitis_c:en": {
+      "disease_id": "hepatitis_c",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
+      "title": "Hepatitis C",
+      "published_date": "28 July 2026 Reading time:",
+      "content_hash": "f816751de8a6b4911d999b22e1db16f399bad5194358863f41191a8994053981",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "hepatitis_c_en_symptoms",
+        "hepatitis_c_en_prevention",
+        "hepatitis_c_en_when_to_seek_help"
+      ]
+    },
+    "pneumonia:en": {
+      "disease_id": "pneumonia",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/pneumonia",
+      "title": "Pneumonia in children",
+      "published_date": "11 November 2022 Reading time:",
+      "content_hash": "0c9a952b83c4cde7288999899cde165f3d92f3d013f328358a85ab763cbe2cb6",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "pneumonia_en_symptoms",
+        "pneumonia_en_prevention",
+        "pneumonia_en_when_to_seek_help"
+      ]
+    },
+    "leptospirosis:en": {
+      "disease_id": "leptospirosis",
+      "lang": "en",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/leptospirosis",
+      "title": "Détail",
+      "published_date": null,
+      "content_hash": "6e78307b56e6809b084c8159dd87d061d835a6dbc7fe970076f3f9aec7337c29",
+      "last_fetched_at": "2026-11-28T07:42:12.814044+00:00",
+      "last_updated_at": "2026-11-28T07:42:12.814044+00:00",
+      "chunk_ids": [
+        "leptospirosis_en_symptoms",
+        "leptospirosis_en_prevention",
+        "leptospirosis_en_when_to_seek_help"
+      ]
+    }
+  }
+}

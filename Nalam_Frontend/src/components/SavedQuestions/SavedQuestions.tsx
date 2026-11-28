@@ -144,12 +144,12 @@ export const SavedQuestions: React.FC<SavedQuestionsProps> = ({ onSelectQuestion
       className="shrink-0 w-full rounded-2xl bg-white border border-[#E2E8F0] p-4 sm:p-5 shadow-2xs space-y-3.5"
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 flex-wrap">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-xl bg-[#E8F7F3] flex items-center justify-center text-[#0F9D8A] shrink-0">
             <BookmarkCheck className="w-4 h-4 text-[#0F9D8A]" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h2 id="saved-questions-heading" className="text-sm sm:text-base font-bold text-[#0F172A] leading-tight">
               <AnimatedText as="span">{t.savedQuestionsSection.title}</AnimatedText>
             </h2>
@@ -160,13 +160,13 @@ export const SavedQuestions: React.FC<SavedQuestionsProps> = ({ onSelectQuestion
         </div>
 
         {/* Action buttons */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex max-w-full flex-wrap items-center gap-2">
           {currentPrompt && currentPrompt.trim().length > 0 && (
             <button
               type="button"
               id="save-current-prompt-btn"
               onClick={handleSaveCurrentPrompt}
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F9D8A] bg-[#E8F7F3] hover:bg-[#D1F0E8] border border-[#0F9D8A]/30 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+              className="inline-flex min-h-11 max-w-full items-center gap-1 rounded-lg border border-[#0F9D8A]/30 bg-[#E8F7F3] px-2.5 py-2 text-left text-[11px] font-semibold text-[#0F9D8A] transition-colors hover:bg-[#D1F0E8] cursor-pointer"
               title={t.savedQuestionsSection.saveCurrentPrompt}
             >
               <Bookmark className="w-3 h-3" />
@@ -178,7 +178,7 @@ export const SavedQuestions: React.FC<SavedQuestionsProps> = ({ onSelectQuestion
             type="button"
             id="add-saved-question-toggle-btn"
             onClick={() => setIsAddingCustom((prev) => !prev)}
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#475569] hover:text-[#0F9D8A] bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+            className="inline-flex min-h-11 max-w-full items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-2 text-left text-[11px] font-semibold text-[#475569] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F9D8A] cursor-pointer"
           >
             <Plus className="w-3 h-3" />
             <span>{t.savedQuestionsSection.addCustomBtn}</span>
@@ -206,7 +206,7 @@ export const SavedQuestions: React.FC<SavedQuestionsProps> = ({ onSelectQuestion
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
           onSubmit={handleAddCustom}
-          className="p-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl space-y-2"
+          className="space-y-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3"
         >
           <input
             type="text"
@@ -214,7 +214,7 @@ export const SavedQuestions: React.FC<SavedQuestionsProps> = ({ onSelectQuestion
             value={customInput}
             onChange={(e) => setCustomInput(e.target.value)}
             placeholder={t.savedQuestionsSection.inputPlaceholder}
-            className="w-full text-xs px-3 py-1.5 bg-white border border-[#CBD5E1] rounded-lg focus:border-[#0F9D8A] focus:outline-hidden focus:ring-1 focus:ring-[#0F9D8A]"
+            className="min-h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-base focus:border-[#0F9D8A] focus:outline-hidden focus:ring-1 focus:ring-[#0F9D8A] sm:text-sm"
             autoFocus
           />
           <div className="flex items-center justify-end gap-2">
@@ -224,14 +224,14 @@ export const SavedQuestions: React.FC<SavedQuestionsProps> = ({ onSelectQuestion
                 setIsAddingCustom(false);
                 setCustomInput('');
               }}
-              className="text-[11px] px-2.5 py-1 text-[#64748B] hover:text-[#0F172A] rounded-md transition-colors cursor-pointer"
+              className="min-h-11 min-w-11 rounded-md px-2.5 py-2 text-[11px] text-[#64748B] transition-colors hover:text-[#0F172A] cursor-pointer"
             >
               {t.savedQuestionsSection.cancelAction}
             </button>
             <button
               type="submit"
               disabled={!customInput.trim()}
-              className="text-[11px] font-semibold px-3 py-1 bg-[#0F9D8A] hover:bg-[#0D8A79] disabled:bg-[#CBD5E1] text-white rounded-md transition-colors cursor-pointer"
+              className="min-h-11 min-w-11 rounded-md bg-[#0F9D8A] px-3 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-[#0D8A79] disabled:bg-[#CBD5E1] cursor-pointer"
             >
               {t.savedQuestionsSection.saveAction}
             </button>
@@ -253,7 +253,7 @@ export const SavedQuestions: React.FC<SavedQuestionsProps> = ({ onSelectQuestion
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.2 }}
-                  className="group flex items-start justify-between gap-2.5 p-3 rounded-xl bg-[#F8FAFC] hover:bg-[#E8F7F3]/40 border border-[#E2E8F0] hover:border-[#0F9D8A]/40 transition-all duration-150 cursor-pointer"
+                  className="group flex min-h-11 items-start justify-between gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 transition-all duration-150 hover:border-[#0F9D8A]/40 hover:bg-[#E8F7F3]/40 cursor-pointer"
                   onClick={() => handleSelect(item)}
                   id={`saved-question-item-${item.id}`}
                   role="button"
@@ -269,7 +269,7 @@ export const SavedQuestions: React.FC<SavedQuestionsProps> = ({ onSelectQuestion
                   <div className="flex items-start gap-2.5 min-w-0 flex-1">
                     <MessageSquareQuote className="w-4 h-4 text-[#0F9D8A] shrink-0 mt-0.5" />
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold text-[#0F172A] group-hover:text-[#0F9D8A] transition-colors leading-relaxed break-words">
+                      <p className="wrap-anywhere text-xs font-semibold leading-relaxed text-[#0F172A] transition-colors group-hover:text-[#0F9D8A]">
                         <AnimatedText as="span">{text}</AnimatedText>
                       </p>
                     </div>
@@ -281,7 +281,7 @@ export const SavedQuestions: React.FC<SavedQuestionsProps> = ({ onSelectQuestion
                       onClick={(e) => handleDeleteItem(item.id, e)}
                       title={t.savedQuestionsSection.removeAction}
                       aria-label={`${t.savedQuestionsSection.removeAction} ${text}`}
-                      className="opacity-0 group-hover:opacity-100 p-1 text-[#94A3B8] hover:text-[#DC2626] hover:bg-white rounded-md transition-all cursor-pointer"
+                      className="min-h-11 min-w-11 rounded-md p-2 text-[#94A3B8] opacity-100 transition-all hover:bg-white hover:text-[#DC2626] group-focus-within:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -294,13 +294,13 @@ export const SavedQuestions: React.FC<SavedQuestionsProps> = ({ onSelectQuestion
 
           {/* Footer actions when list is populated */}
           <div className="flex items-center justify-between pt-1 text-[11px] text-[#64748B]">
-            <span>
+            <span className="min-w-0 flex-1 wrap-anywhere">
               {savedList.length} {t.savedQuestionsSection.sampleQuestionsBadge}
             </span>
             <button
               type="button"
               onClick={handleClearAll}
-              className="text-[#94A3B8] hover:text-[#DC2626] transition-colors cursor-pointer font-medium"
+              className="min-h-11 px-2 text-[#94A3B8] font-medium transition-colors hover:text-[#DC2626] cursor-pointer"
             >
               {t.savedQuestionsSection.clearAllAction}
             </button>
@@ -327,7 +327,7 @@ export const SavedQuestions: React.FC<SavedQuestionsProps> = ({ onSelectQuestion
             type="button"
             id="restore-sample-saved-questions-btn"
             onClick={handleRestoreDefaults}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F9D8A] bg-white border border-[#0F9D8A]/30 hover:bg-[#E8F7F3] px-3 py-1.5 rounded-lg shadow-2xs transition-colors cursor-pointer mx-auto"
+            className="mx-auto inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#0F9D8A]/30 bg-white px-3 py-2 text-xs font-semibold text-[#0F9D8A] shadow-2xs transition-colors hover:bg-[#E8F7F3] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>{t.savedQuestionsSection.restoreSamplesAction}</span>

@@ -62,6 +62,10 @@ export interface TranslationSchema {
     viewAll: string;
     viewGuide: string;
     learnMore: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    resultsCount: string;
+    noResults: string;
   };
   chatWorkspace: {
     title: string;

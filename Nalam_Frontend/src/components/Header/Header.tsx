@@ -1,11 +1,19 @@
 import React from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { Menu, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../i18n/useTranslation';
 import { LanguageToggle } from '../LanguageToggle/LanguageToggle';
 import { AnimatedText } from '../common/AnimatedText';
 import { NalamLogo } from '../common/NalamLogo';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  isSidebarOpen?: boolean;
+  onToggleSidebar?: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({
+  isSidebarOpen = true,
+  onToggleSidebar,
+}) => {
   const { t } = useLanguage();
 
   return (
@@ -13,10 +21,24 @@ export const Header: React.FC = () => {
       id="nalam-main-header"
       className="sticky top-0 z-40 w-full bg-white border-b border-[#E2E8F0]"
     >
-      <div className="w-full px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        {/* Brand identity */}
-        <div
-          id="header-brand-container"
+      <div className="flex h-16 w-full items-center justify-between gap-2 px-2.5 sm:gap-4 sm:px-4 lg:px-6">
+        {/* Left: Sidebar Toggle + Brand identity */}
+        <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5">
+          {onToggleSidebar && (
+            <button
+              type="button"
+              id="sidebar-toggle-btn"
+              onClick={onToggleSidebar}
+              aria-label={isSidebarOpen ? 'Close sidebar' : 'Open sidebar'}
+              aria-expanded={isSidebarOpen}
+              className="flex min-h-11 min-w-11 items-center justify-center rounded-xl text-[#475569] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A] cursor-pointer"
+            >
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            </button>
+          )}
+
+          <div
+            id="header-brand-container"
           onClick={() => {
             const discoveryArea = document.getElementById('nalam-discovery-area');
             if (discoveryArea) {
@@ -24,7 +46,7 @@ export const Header: React.FC = () => {
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="flex items-center gap-3 shrink-0 cursor-pointer select-none"
+          className="flex min-w-0 items-center gap-2 sm:gap-3 shrink-0 cursor-pointer select-none"
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
@@ -39,15 +61,14 @@ export const Header: React.FC = () => {
           }}
           aria-label="Nalam AI Home"
         >
-          <NalamLogo id="nalam-brand-logo" size="md" variant="brand" />
+          <NalamLogo id="nalam-brand-logo" size="md" />
 
-          <div className="flex flex-col">
-            <span className="font-bold text-lg text-[#0F172A] tracking-tight leading-none">
-              Nalam AI
-            </span>
-            <p className="text-xs text-[#64748B] font-normal leading-tight mt-0.5">
+          <div className="flex min-w-0 flex-col">
+            <span className="sr-only">Nalam AI</span>
+            <p className="hidden text-xs font-normal leading-tight text-[#64748B] sm:block">
               <AnimatedText as="span">{t.app.tagline}</AnimatedText>
             </p>
+          </div>
           </div>
         </div>
 
@@ -67,7 +88,7 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Right action area: Language Toggle */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 [&_button]:min-h-11 [&_button]:min-w-11 [&_button]:px-2 [&_button]:py-2">
           <LanguageToggle />
         </div>
       </div>
