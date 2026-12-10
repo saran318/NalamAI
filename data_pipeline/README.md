@@ -1,14 +1,26 @@
-# NalamAI - Data Pipeline
+# NalamAI Data Pipeline
 
-This is the Data Pipeline component of NalamAI.
+This component provides a verified bilingual Tamil and English health knowledge pipeline.
 
-Its purpose is to provide a verified bilingual Tamil + English health knowledge layer.
+## Implemented features
 
-In later phases, it will support:
-- Data cleaning
-- Chunking
-- Embeddings
-- Vector search
-- Retrieval for the chatbot
+- Validates 9 disease records in `data/knowledge_base.json`
+- Generates 54 chunks in `data/chunks.json`
+- Preserves official WHO source URLs
+- Creates multilingual embeddings with `paraphrase-multilingual-MiniLM-L12-v2`
+- Stores documents in a persistent ChromaDB collection named `health_knowledge`
+- Retrieves relevant context for English and Tamil questions
 
-*(Note: These features are not yet implemented.)*
+## Commands
+
+From the repository root:
+
+```bash
+python3 -m pip install -r data_pipeline/requirements.txt
+python3 data_pipeline/validation/quick_checks.py
+python3 data_pipeline/pipeline/build_chunks.py
+python3 data_pipeline/pipeline/build_index.py
+python3 -m unittest discover -s data_pipeline/tests -p "test_*.py"
+```
+
+For the project overview, setup details, dataset schema, and retrieval examples, see the [root README](../README.md).
