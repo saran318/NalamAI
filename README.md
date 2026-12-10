@@ -82,11 +82,13 @@ python3 data_pipeline/pipeline/build_index.py
 
 The build script uses deterministic chunk IDs, so rerunning it updates existing records instead of creating duplicates.
 
-Validate the knowledge base:
+Run the quick validation script:
 
 ```bash
 python3 data_pipeline/validation/quick_checks.py
 ```
+
+The dataset currently contains 9 disease records and 54 chunks. The quick validation script still expects 6 records, so it reports `Records: FAIL` and `Overall: FAIL` against the current dataset; the dataset and chunk tests contain the 9-record expectations.
 
 Retrieve relevant context from Python:
 
